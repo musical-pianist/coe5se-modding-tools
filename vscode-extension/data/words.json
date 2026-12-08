@@ -4,6 +4,7 @@
    "index": "Option number for a choice, or key value for a key setting (optional).",
    "name": "The setting name from newsetting, case-insensitive."
   },
+  "declaredIn": "Event only",
   "doc": "True when your setting is on, or with an index, when that option or key is picked. -setting is the opposite.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#setting",
   "group": "CoE5SE",
@@ -131,6 +132,17 @@
   "origin": "vanilla",
   "signature": "addallsettlements"
  },
+ "addbless": {
+  "declaredIn": "Blessing pool only",
+  "doc": "Adds a bless effect to the pool, with its share of draws (1 to 1000). Effects a unit has or lacks take chance alone.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#addbless",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "addbless leadership 30 1 3"
+ },
  "addcomrec": {
   "docs": [
    {
@@ -181,6 +193,7 @@
   "signature": "addmercrec \"monster name\" <chance> <nbr> <gold> <gold die> <iron>"
  },
  "addname": {
+  "declaredIn": "Name list only",
   "doc": "Adds a name to the list above.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/commander-names/#addname",
   "group": "CoE5SE",
@@ -1359,6 +1372,20 @@
   "origin": "vanilla",
   "signature": "badsight"
  },
+ "banishplane": {
+  "args": {
+   "plane": "A plane by string (vanilla or modded), or a vanilla plane's number from 0 to 9 (Plane Numbers in {{ manual: Monster Modding Numbers }})."
+  },
+  "declaredIn": "Monster, Magic item",
+  "doc": "Sends the unit to this plane when banished (needs `banishsurv`); it can't be banished while there.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#banishplane",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "banishplane \"<plane>\", banishplane <plane nbr> or banishplane"
+ },
  "banishsurv": {
   "docs": [
    {
@@ -1414,6 +1441,7 @@
   "signature": "batmap <batmap nbr>"
  },
  "battleaff": {
+  "declaredIn": "Affliction only",
   "doc": "Makes the affliction a battle affliction: vanilla's cures heal it, and a unit's vanilla affres also applies to it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/afflictions/#battleaff",
   "group": "CoE5SE",
@@ -1440,6 +1468,7 @@
   "signature": "battlefast"
  },
  "battlesize": {
+  "declaredIn": "Monster only",
   "doc": "Like size2x2, but the monster takes up width x height squares on the battlefield; 9 squares or more also makes it huge.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#battlesize",
   "group": "CoE5SE",
@@ -1486,7 +1515,8 @@
    "lines": "Draws one narrow trail per lane instead of a single wide trail (optional).",
    "width": "Beam width in squares, 1 to 15."
   },
-  "doc": "Widens the weapon's beam (aoe 10xx or 50xx) to this many squares. The side lanes hit the attacker's own units too; onlyenemy prevents it.",
+  "declaredIn": "Weapon only",
+  "doc": "Widens the weapon's beam (aoe 10xx or 50xx) to this many squares. The side lanes hit the attacker's units too; onlyenemy prevents it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#beamwidth",
   "group": "CoE5SE",
   "kinds": [
@@ -1666,6 +1696,20 @@
   ],
   "origin": "vanilla"
  },
+ "bringerofplenty": {
+  "args": {
+   "terrain nbr": "A terrain number, or a negative number from the Negative Terrain Numbers table in {{ manual: Monster Modding Numbers }}, as in growterr."
+  },
+  "declaredIn": "Monster, Magic item",
+  "doc": "Gives its square a Blessing of Plenty at its owner's turn start when on this terrain: 1 more gold for good.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#bringerofplenty",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "bringerofplenty <terrain nbr>"
+ },
  "burnable": {
   "docs": [
    {
@@ -1722,6 +1766,7 @@
   "signature": "castcount <value>"
  },
  "castermaxcast": {
+  "declaredIn": "Ritual only",
   "doc": "Ritual cannot be cast more than this number of times per commander. At the limit it is greyed out.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#castermaxcast",
   "group": "CoE5SE",
@@ -1917,6 +1962,7 @@
   "signature": "charmres"
  },
  "choice": {
+  "declaredIn": "Setting only",
   "doc": "Makes the setting a list of options; the player picks one.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#choice",
   "group": "CoE5SE",
@@ -2129,6 +2175,21 @@
   "origin": "vanilla",
   "signature": "classforestcit <0-1>"
  },
+ "classhero": {
+  "args": {
+   "monster": "The hero's monster, by name in double quotes.",
+   "terrain [terrain": "A terrain number or name in double quotes, where the hero arrives."
+  },
+  "declaredIn": "Class only",
+  "doc": "Adds a random hero to the class, who may arrive each turn; the class no longer gets the Unexpected Hero or Old Weapon Master.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/classes/#classhero",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "classhero \"<monster>\" [<terrain> [<terrain>]]"
+ },
  "classminecit": {
   "docs": [
    {
@@ -2176,6 +2237,28 @@
   ],
   "origin": "vanilla",
   "signature": "classwoodencit <0-1>"
+ },
+ "clearblesspool": {
+  "declaredIn": "Blessing pool only",
+  "doc": "Removes every bless effect from the pool.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#clearblesspool",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "clearblesspool"
+ },
+ "clearclasshero": {
+  "declaredIn": "Class only",
+  "doc": "Clears the class's random heroes, vanilla's included.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/classes/#clearclasshero",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "clearclasshero"
  },
  "cleareventvar": {
   "docs": [
@@ -2564,6 +2647,7 @@
   "signature": "colonyterr <value>"
  },
  "combatcaster": {
+  "declaredIn": "Monster, Magic item",
   "doc": "Gives the Combat Caster trait. combatcaster 0 takes it off.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#combatcaster",
   "group": "CoE5SE",
@@ -2654,6 +2738,7 @@
   "signature": "confusionaura <radius>"
  },
  "consumableitem": {
+  "declaredIn": "Magic item only",
   "doc": "After newitem or selectitem: the holder can use the item once, like a scroll; using it destroys it. consumableitem 0 takes it off.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#consumableitem",
   "group": "CoE5SE",
@@ -2750,6 +2835,7 @@
   "signature": "corpsekind"
  },
  "corpsetype": {
+  "declaredIn": "Monster only",
   "doc": "Sets the corpse the active monster leaves when it dies, whatever its traits.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#corpsekind",
   "group": "CoE5SE",
@@ -2963,6 +3049,7 @@
   "args": {
    "value": "0 or 1 for onoff, an option number for choice, or a key name in double quotes for key (or \"none\" for unbound)."
   },
+  "declaredIn": "Setting only",
   "doc": "Sets the setting's starting value.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#default",
   "group": "CoE5SE",
@@ -3437,6 +3524,7 @@
   "args": {
    "trait": "A monster trait, movement or ability command, small, combatcaster, or tag \"<name>\"."
   },
+  "declaredIn": "Weapon only",
   "doc": "Makes units with the trait unaffected by the weapon.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#doesntaffect",
   "group": "CoE5SE",
@@ -3450,6 +3538,7 @@
   "args": {
    "trait": "A monster trait, movement or ability command, small, combatcaster, or tag \"<name>\"."
   },
+  "declaredIn": "Weapon only",
   "doc": "Doubles the weapon's damage against units with the trait.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#doubledmgvs",
   "group": "CoE5SE",
@@ -3647,6 +3736,7 @@
   "signature": "elementalshape <value>"
  },
  "else": {
+  "declaredIn": "Event only",
   "doc": "Starts the last branch: its actions run when no branch before it ran, on every turn the event checks.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/events/#else",
   "group": "CoE5SE",
@@ -3658,6 +3748,7 @@
   "signature": "else"
  },
  "elseif": {
+  "declaredIn": "Event only",
   "doc": "Starts another branch: its triggers, then its actions. It runs only if no branch before it ran.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/events/#elseif",
   "group": "CoE5SE",
@@ -3824,6 +3915,7 @@
   "args": {
    "Heavy Infantry": "A custom corpse type in double quotes, declared with newcorpsetype."
   },
+  "declaredIn": "Ritual only",
   "doc": "raisedead, raiseanimals, raisecorpses and their far forms in this ritual will not use corpses of this type, except a raisecorpses naming it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#excludecorpses",
   "group": "CoE5SE",
@@ -3891,6 +3983,7 @@
   "signature": "extraeyes <nbr>"
  },
  "extralife": {
+  "declaredIn": "Magic item only",
   "doc": "After newitem or selectitem: when the holder dies, the item is destroyed and the holder lives again, like a Soul Stone.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#extralife",
   "group": "CoE5SE",
@@ -3901,7 +3994,8 @@
   "signature": "extralife"
  },
  "eyeitem": {
-  "doc": "After newitem or selectitem: the item is an eye, like the Spirit Eye; only a unit with a free eye can hold it.",
+  "declaredIn": "Magic item only",
+  "doc": "After newitem or selectitem: marks the item as an eye; the AI and the Recruit screen never give it to noeyes units.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#eyeitem",
   "group": "CoE5SE",
   "kinds": [
@@ -3911,6 +4005,7 @@
   "signature": "eyeitem"
  },
  "factionactive": {
+  "declaredIn": "Faction only",
   "doc": "Sets when the faction is active, which its citadel spawns and waiting wanderers need; portals waits for that many open gateways to its home.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionactive",
   "group": "CoE5SE",
@@ -3925,6 +4020,7 @@
    "faction": "A custom or vanilla faction by string, or none to clear the list.",
    "percent": "Percent chance (0 to 100) that this faction's armies will step onto that faction's armies (0 always avoids, 100 never avoids)."
   },
+  "declaredIn": "Faction only",
   "doc": "Makes the faction's armies step onto another faction's armies only at that chance. The first factionavoid replaces the cloned faction's list.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionavoid",
   "group": "CoE5SE",
@@ -3943,6 +4039,7 @@
    "plane": "Plane to spawn on, by string.",
    "terrain": "Terrain number or group the caravan arrives beside."
   },
+  "declaredIn": "Faction only",
   "doc": "Gives the faction a caravan, beside vanilla's caravan.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factioncaravan",
   "group": "CoE5SE",
@@ -3958,6 +4055,7 @@
    "green": "Color channels, 0 to 255 each.",
    "red": "Color channels, 0 to 255 each."
   },
+  "declaredIn": "Faction only",
   "doc": "Sets the faction's colour.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factioncolor",
   "group": "CoE5SE",
@@ -3968,6 +4066,7 @@
   "signature": "factioncolor <red> <green> <blue>"
  },
  "factionconquest": {
+  "declaredIn": "Faction only",
   "doc": "Sets how players conquer the faction's squares: as the Independents' squares, or as any faction's.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionconquest",
   "group": "CoE5SE",
@@ -3981,6 +4080,7 @@
   "args": {
    "monster": "Monster name in double quotes (case-insensitive)."
   },
+  "declaredIn": "Faction only",
   "doc": "Sets the monster the faction uses up to spawn units.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionfuel",
   "group": "CoE5SE",
@@ -3998,6 +4098,7 @@
    "news": "Optional World News message.",
    "ruin": "Terrain numbers for the ruined gateway on Elysium, the restored gateway on Elysium, and its exit terrain on the home plane."
   },
+  "declaredIn": "Faction only",
   "doc": "Sets the ruined gateway on Elysium the faction's carriers restore, and where it leads on the faction's home.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factiongateway",
   "group": "CoE5SE",
@@ -4011,6 +4112,7 @@
   "args": {
    "ability": "Ability number, or none to disable."
   },
+  "declaredIn": "Faction only",
   "doc": "Makes the faction's units with this ability gather its fuel from Elysium's settlements and bring it home.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factiongather",
   "group": "CoE5SE",
@@ -4024,6 +4126,7 @@
   "args": {
    "plane": "A vanilla plane (by short name such as \"Inferno\" or \"Void\", or full name such as \"Celestial Plane\") or a custom plane, by string."
   },
+  "declaredIn": "Faction only",
   "doc": "Sets the faction's home plane: where its citadel spawns, its gateway leads, and its wanderers wait.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionhome",
   "group": "CoE5SE",
@@ -4034,6 +4137,7 @@
   "signature": "factionhome \"<plane>\""
  },
  "factionhorrors": {
+  "declaredIn": "Faction only",
   "doc": "Gives the faction a share of the Horrors' spawns.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionhorrors",
   "group": "CoE5SE",
@@ -4047,6 +4151,7 @@
   "args": {
    "faction": "A vanilla faction by string: \"Independents\", \"Special Monsters\", \"Horrors\", \"Hades\", \"Inferno\", \"Celestial\", or \"Empire\" (\"Kingdom\")."
   },
+  "declaredIn": "Faction only",
   "doc": "Clones a vanilla faction's rules; each line your block leaves out keeps the cloned faction's.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionlike",
   "group": "CoE5SE",
@@ -4060,6 +4165,7 @@
   "args": {
    "monster": "Monster name in double quotes (case-insensitive), or none to disable."
   },
+  "declaredIn": "Faction only",
   "doc": "Makes every unit of the monster on the monument's plane owned by the faction while the faction's monument stands.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionloyalty",
   "group": "CoE5SE",
@@ -4073,6 +4179,7 @@
   "args": {
    "monster": "Monster name in double quotes (case-insensitive), or none to clear."
   },
+  "declaredIn": "Faction only",
   "doc": "Sets the monster the faction uses as its monument.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionmonument",
   "group": "CoE5SE",
@@ -4091,6 +4198,7 @@
    "plane": "Plane to search, by string.",
    "terrain": "A terrain number or group."
   },
+  "declaredIn": "Faction only",
   "doc": "Lets the faction found its monument on a square the Independents own.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionmonumentevent",
   "group": "CoE5SE",
@@ -4101,6 +4209,7 @@
   "signature": "factionmonumentevent <month> <chance> \"<plane>\" <terrain> \"<monster>\" [\"<news>\"] or none"
  },
  "factionmonumentrule": {
+  "declaredIn": "Faction only",
   "doc": "Lets the faction's monument on Elysium stop a player from ruling Elysium.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionmonumentrule",
   "group": "CoE5SE",
@@ -4116,6 +4225,7 @@
    "monster": "Monster name in double quotes (case-insensitive), or none to disable.",
    "percent": "Percent chance (1 to 100) that each home-plane square holding an army is picked each turn."
   },
+  "declaredIn": "Faction only",
   "doc": "Moves the monster from the faction's home to the matching square on Elysium while the faction's monument stands.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionplaneshift",
   "group": "CoE5SE",
@@ -4126,6 +4236,7 @@
   "signature": "factionplaneshift \"<monster>\" <percent> <each> or none"
  },
  "factionpopulate": {
+  "declaredIn": "Faction only",
   "doc": "Makes the independents on its home owned by the faction; that home must be one of your planes. You usually want this.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionpopulate",
   "group": "CoE5SE",
@@ -4140,6 +4251,7 @@
    "plane": "A plane by string.",
    "terrain": "A terrain number or group."
   },
+  "declaredIn": "Faction only",
   "doc": "Independents that world generation placed on that terrain are then owned by the faction, along with their squares.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionpopulateterrain",
   "group": "CoE5SE",
@@ -4156,6 +4268,7 @@
    "min": "Minimum fuel units required at the site, 0 to 10000.",
    "use": "Fuel units consumed when the spawn triggers, 0 to min."
   },
+  "declaredIn": "Faction only",
   "doc": "Adds a spawn the faction tries each turn at its sites; each site sends only the first spawn that passes, so declare the biggest first.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionspawn",
   "group": "CoE5SE",
@@ -4166,6 +4279,7 @@
   "signature": "factionspawn <min> <use> <chance> \"<group>\" [magma\\"
  },
  "factionspawnsite": {
+  "declaredIn": "Faction only",
   "doc": "Sets where the faction spawns its units: its citadel on its home, its monuments, or nowhere.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionspawnsite",
   "group": "CoE5SE",
@@ -4176,6 +4290,7 @@
   "signature": "factionspawnsite owncitadel, monument [\"<plane>\"] or none"
  },
  "factionstatue": {
+  "declaredIn": "Faction only",
   "doc": "Makes the Imperial Statue and the wanderers that seek cities count the faction's squares.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionstatue",
   "group": "CoE5SE",
@@ -4186,6 +4301,7 @@
   "signature": "factionstatue on or off"
  },
  "factiontithe": {
+  "declaredIn": "Faction only",
   "doc": "Sends the gold of the faction's squares to the Tithe of El. You usually want this.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factiontithe",
   "group": "CoE5SE",
@@ -4203,6 +4319,7 @@
    "plane": "A plane by string (vanilla name or custom plane).",
    "terrain": "A terrain number or group (-1 or omitted for any terrain)."
   },
+  "declaredIn": "Faction only",
   "doc": "At world generation, the faction places owned units on free squares and owns each square.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionunits",
   "group": "CoE5SE",
@@ -4216,6 +4333,7 @@
   "args": {
    "word": "\"wander\", \"indwander\", \"infwander\", \"hadeswander\", or \"celwander\"."
   },
+  "declaredIn": "Faction only",
   "doc": "Sets the wander command the faction's commanders follow.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionwander",
   "group": "CoE5SE",
@@ -4226,6 +4344,7 @@
   "signature": "factionwander \"<word>\""
  },
  "factionwandergate": {
+  "declaredIn": "Faction only",
   "doc": "Makes the faction's wanderers wait on its home until the faction is active; needs factionwander infwander or celwander.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionwandergate",
   "group": "CoE5SE",
@@ -4236,6 +4355,7 @@
   "signature": "factionwandergate on or off"
  },
  "factionworldevents": {
+  "declaredIn": "Faction only",
   "doc": "Lets the world events that act on the Independents act on the faction too.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionworldevents",
   "group": "CoE5SE",
@@ -4263,7 +4383,8 @@
   "signature": "failplayer <player nbr>"
  },
  "fallbackfont": {
-  "doc": "Adds a font for letters the game's fonts lack, such as Chinese, Japanese, Korean, Thai or emoji; the game's own fonts stay.",
+  "declaredIn": "Anywhere",
+  "doc": "Adds a font for letters the game's fonts lack, such as Chinese, Japanese, Korean, Thai or emoji; the game's fonts stay.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/languages/#fallbackfont",
   "group": "CoE5SE",
   "kinds": [
@@ -4289,6 +4410,7 @@
   "signature": "falselife"
  },
  "farraiseanimals": {
+  "declaredIn": "Ritual only",
   "doc": "Like raiseanimals, but at the ritual's target location, as farraisedead. A number after the type sets the max.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#farraiseanimals",
   "group": "CoE5SE",
@@ -4299,6 +4421,7 @@
   "signature": "farraiseanimals"
  },
  "farraisecorpses": {
+  "declaredIn": "Ritual only",
   "doc": "Like raisecorpses, but at the ritual's target location, as farraisedead. A number after the name sets the max.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#farraisecorpses",
   "group": "CoE5SE",
@@ -4309,6 +4432,7 @@
   "signature": "farraisecorpses"
  },
  "farraisedead": {
+  "declaredIn": "Ritual only",
   "doc": "Like raisedead, but at the ritual's target location, as farsummon is to summoning. A number after the type sets the max.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#farraisedead",
   "group": "CoE5SE",
@@ -4444,6 +4568,7 @@
   "signature": "fear <value>"
  },
  "feebleres": {
+  "declaredIn": "Monster, Magic item",
   "doc": "Keeps the monster from becoming feebleminded in battle, by wound or affliction weapon; events and rituals still can.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/immunities/#feebleres",
   "group": "CoE5SE",
@@ -4574,6 +4699,7 @@
   "signature": "firstshape <0-1>"
  },
  "fixed": {
+  "declaredIn": "Setting only",
   "doc": "Stops the player changing a key setting.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#fixed",
   "group": "CoE5SE",
@@ -4584,6 +4710,7 @@
   "signature": "fixed"
  },
  "fixedname": {
+  "declaredIn": "Monster only",
   "doc": "Gives every commander of this monster this name. Goes after newmonster or selectmonster.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/commander-names/#fixedname",
   "group": "CoE5SE",
@@ -4673,6 +4800,7 @@
    "red": "Color channels from 0 to 255.",
    "smoke": "Tints only the flight smoke particles, overriding the color set by a plain flylookcolor line (optional)."
   },
+  "declaredIn": "Weapon only",
   "doc": "Sets the color of the weapon's flylook, its smoke included; with smoke, of its smoke alone.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#flylookcolor",
   "group": "CoE5SE",
@@ -4945,6 +5073,7 @@
   "signature": "frontpos"
  },
  "fullforest": {
+  "declaredIn": "Terrain only",
   "doc": "In a selectterr block: gives this terrain the forest flag, heartclaim, wildspawn, and hotconvert to Savanna (119). A later hotconvert sets another target.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/terrain-scatter/#fullforest",
   "group": "CoE5SE",
@@ -5034,6 +5163,16 @@
     "origin": "vanilla",
     "signature": "gainbless <percent>",
     "url": "https://www.illwinter.com/coe5/coe5modding.pdf#page=33"
+   },
+   {
+    "args": {
+     "percent": "Percent chance of gaining a bless effect, 0 to 100.",
+     "pool": "A pool by string: a mod's pool, \"Blessed\" or \"Dark Blessing\"."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "With a pool's name before the percent, the bless effect is drawn from that pool.",
+    "origin": "coe5se",
+    "signature": "gainbless \"<pool>\" <percent>"
    }
   ],
   "group": "Ritual effects, restrictions, targeting, AI hints",
@@ -5404,6 +5543,7 @@
   "origin": "vanilla"
  },
  "group": {
+  "declaredIn": "Setting only",
   "doc": "Stops the key settings of one group from holding the same key.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#group",
   "group": "CoE5SE",
@@ -5433,6 +5573,7 @@
   "args": {
    "nbr": "The kills, 1 or more."
   },
+  "declaredIn": "Monster only",
   "doc": "Like growtime, but the unit grows after this many kills since it last grew; with growtime or growxp, whichever comes first. 0 takes it off.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/growth/#growkills",
   "group": "CoE5SE",
@@ -5504,6 +5645,7 @@
   "args": {
    "nbr": "The XP, 1 or more."
   },
+  "declaredIn": "Monster only",
   "doc": "Makes the unit grow after this much XP since it last grew; with growtime or growkills, whichever comes first. 0 takes it off.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/growth/#growxp",
   "group": "CoE5SE",
@@ -5801,6 +5943,7 @@
   "args": {
    "kind": "One of the same hated kinds as hates, by string or number, or 0 to remove it."
   },
+  "declaredIn": "Monster, Magic item",
   "doc": "Makes the unit hated as this kind: each turn, a hater on its team and square has a 15% chance to kill it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#hated",
   "group": "CoE5SE",
@@ -5817,6 +5960,7 @@
   "args": {
    "kind": "A hated kind by string or number, or 0 to remove it."
   },
+  "declaredIn": "Monster, Magic item",
   "doc": "Makes the unit hate this kind: each turn, it has a 15% chance to kill one hated unit of its team on its square.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#hates",
   "group": "CoE5SE",
@@ -5849,7 +5993,8 @@
   "args": {
    "trait": "One of the vanilla traits, an ability command, or tag \"<name>\", as onlyaffects takes it."
   },
-  "doc": "Makes the units with the trait in the caster's army heal half their maximum Hit Points a turn while the caster knows the spell.",
+  "declaredIn": "Spell, Monster, Magic item",
+  "doc": "Makes units with the trait heal half their maximum Hit Points a turn while their army has the spell, monster or item.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/army-healing/#healarmy",
   "group": "CoE5SE",
   "kinds": [
@@ -5859,6 +6004,7 @@
   "signature": "healarmy <trait>, or healarmy tag \"<name>\"; bypassnoheal after it"
  },
  "healhumanarmy": {
+  "declaredIn": "Spell only",
   "doc": "The humans & hoburghers in the caster's army heal half their maximum Hit Points a turn while the caster knows the spell.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/army-healing/#healhumanarmy",
   "group": "CoE5SE",
@@ -5869,6 +6015,7 @@
   "signature": "healhumanarmy"
  },
  "heallivingarmy": {
+  "declaredIn": "Spell only",
   "doc": "The units in the caster's army that heal at all heal half their maximum Hit Points a turn while the caster knows the spell.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/army-healing/#heallivingarmy",
   "group": "CoE5SE",
@@ -5895,6 +6042,7 @@
   "signature": "healonterr <terrain nbr>"
  },
  "heartclaim": {
+  "declaredIn": "Terrain only",
   "doc": "In a selectterr block: lets Heart of the Forest claim squares of this terrain the way it claims Forest.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/terrain-scatter/#heartclaim",
   "group": "CoE5SE",
@@ -5908,7 +6056,8 @@
   "args": {
    "nbr": "Use 2 for a heart any unit can hold (like the Heart of Life), or 0 to remove it."
   },
-  "doc": "After newitem or selectitem: the item is a heart, like the Crystal Heart; a lifeless unit cannot hold it. heartitem 2: any unit can.",
+  "declaredIn": "Magic item only",
+  "doc": "After newitem or selectitem: marks the item as a heart; the AI and the Recruit screen never give it to inanimate units, unless heartitem 2.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#heartitem",
   "group": "CoE5SE",
   "kinds": [
@@ -6120,7 +6269,8 @@
   "args": {
    "terrain nbr": "The terrain number heat turns the square into, as destroyto takes."
   },
-  "doc": "In a selectterr block: turns this terrain into the given terrain when temperature is above 65; above 100, the game's Desert change runs instead.",
+  "declaredIn": "Terrain only",
+  "doc": "In a selectterr block: turns this terrain into the given terrain when temperature is above 65, at (temperature - 65)% a turn.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/terrain-scatter/#hotconvert",
   "group": "CoE5SE",
   "kinds": [
@@ -6245,6 +6395,7 @@
   "signature": "+humanplayer <player>"
  },
  "humanrec": {
+  "declaredIn": "Class, Terrain",
   "doc": "Human recruitment: scales gold price by the player's class's humancost / 100; a class with humancost 999 or more never gets it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/recruitment/#humanrec",
   "group": "CoE5SE",
@@ -6297,6 +6448,7 @@
   "signature": "icon \"image.tga\""
  },
  "if": {
+  "declaredIn": "Event only",
   "doc": "Starts the branches. Triggers above it hold for every branch; at most one if, before the first branch's actions.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/events/#if",
   "group": "CoE5SE",
@@ -6391,6 +6543,7 @@
   "signature": "inanimate"
  },
  "include": {
+  "declaredIn": "Anywhere",
   "doc": "Lets you split your mod into as many .c5se files and folders as you wish. Put include lines only in your mod's root files.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/other-commands/#include",
   "group": "CoE5SE",
@@ -6433,6 +6586,7 @@
   "signature": "indepitem <percent>"
  },
  "indestructible": {
+  "declaredIn": "Magic item only",
   "doc": "After newitem or selectitem: the item is never destroyed. Where the game would destroy it, it lies on that square for the next commander.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#indestructible",
   "group": "CoE5SE",
@@ -6703,6 +6857,7 @@
    "count": "Number of slots of that type.",
    "item type": "An item type by string or number."
   },
+  "declaredIn": "Monster only",
   "doc": "Gives the monster this many slots of an item type. Its first itemslots line replaces vanilla's slots, so list each type it needs.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#itemslots",
   "group": "CoE5SE",
@@ -6764,6 +6919,7 @@
   "signature": "jungle2"
  },
  "keepweapons": {
+  "declaredIn": "Monster only",
   "doc": "Makes each weapon item after the first add an attack, instead of going into another of the monster's damaging melee weapons.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#keepweapons",
   "group": "CoE5SE",
@@ -6774,6 +6930,7 @@
   "signature": "keepweapons"
  },
  "key": {
+  "declaredIn": "Setting only",
   "doc": "Makes the setting a hotkey the player picks; your Lua script reads it and gives the key its job.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#key",
   "group": "CoE5SE",
@@ -6784,6 +6941,7 @@
   "signature": "key"
  },
  "killres": {
+  "declaredIn": "Monster, Magic item",
   "doc": "Makes the monster immune to instant death: a hit of exactly 999 does nothing to it, and casters skip it as a target.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/immunities/#killres",
   "group": "CoE5SE",
@@ -6859,6 +7017,7 @@
   "signature": "kobold <0-1>"
  },
  "label": {
+  "declaredIn": "Setting only",
   "doc": "Sets the setting's text on the page, or a sub-page's name.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#label",
   "group": "CoE5SE",
@@ -6901,6 +7060,7 @@
   "signature": "landshape <value>"
  },
  "language": {
+  "declaredIn": "Anywhere",
   "doc": "Starts the lines for one language: they apply while a player has that language picked in Mod Settings.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/languages/#language",
   "group": "CoE5SE",
@@ -7234,6 +7394,20 @@
   "origin": "vanilla",
   "signature": "likestoburn <value>"
  },
+ "limitgem": {
+  "args": {
+   "value": "Extra gems of each type per month, or 0 to remove it."
+  },
+  "declaredIn": "Monster, Magic item",
+  "doc": "Adds this many gems of each type per month on its square, at most doubling what the square gives.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#limitgem",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "limitgem <value>"
+ },
  "limitgold": {
   "docs": [
    {
@@ -7390,6 +7564,7 @@
    "red": "Color channels from 0 to 255, like playercolor.",
    "smoke": "Tints only the smoke particles, overriding the color set by a plain lookcolor line (optional)."
   },
+  "declaredIn": "Weapon only",
   "doc": "Sets the color of the weapon's look, its smoke included; with smoke, of its smoke alone.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#lookcolor",
   "group": "CoE5SE",
@@ -7506,6 +7681,17 @@
   ],
   "origin": "vanilla",
   "signature": "magicshield"
+ },
+ "magictattoo": {
+  "declaredIn": "Monster only",
+  "doc": "Gives a Magic Tattoo: the unit gets every tattoo and blessing its owner has. Monsters only.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#magictattoo",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "magictattoo"
  },
  "magicwalls": {
   "docs": [
@@ -7771,6 +7957,7 @@
   "args": {
    "megabytes": "Storage cap from 1 to 100 MB (defaults to 10)."
   },
+  "declaredIn": "Anywhere",
   "doc": "Sets the room, in MB, for the data files your Lua script saves; 10 without the line.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/other-commands/#maxdata",
   "group": "CoE5SE",
@@ -7781,6 +7968,7 @@
   "signature": "maxdata <megabytes>"
  },
  "maxraise": {
+  "declaredIn": "Ritual only",
   "doc": "Ritual cannot create more than this number of units in one cast, from all its raisedead, raiseanimals and raisecorpses commands together, far forms included.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#maxraise",
   "group": "CoE5SE",
@@ -8269,6 +8457,20 @@
   ],
   "origin": "vanilla",
   "signature": "mirrorammo <value>"
+ },
+ "mirrorcloaking": {
+  "args": {
+   "value": "How many units it cloaks at most, itself included."
+  },
+  "declaredIn": "Monster, Magic item",
+  "doc": "Cloaks up to this many units on its square, itself included, as Vanara to other players.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#mirrorcloaking",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "mirrorcloaking <value>"
  },
  "mirrorimages": {
   "docs": [
@@ -8894,6 +9096,7 @@
   "signature": "nearby99req <terrain nbr>"
  },
  "needcorpses": {
+  "declaredIn": "Ritual only",
   "doc": "Ritual cannot be cast unless the caster's square has a corpse its raisedead, raiseanimals or raisecorpses commands can use.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#needcorpses",
   "group": "CoE5SE",
@@ -8924,6 +9127,7 @@
   "signature": "needs_glu32.dll_and_CoE5SE_enabled_at_launch"
  },
  "needs_script_extender": {
+  "declaredIn": "Anywhere",
   "doc": "CoE5SE ignores this line, and vanilla fails to load the mod. Put it in every mod that needs CoE5SE.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-loading/#needs-script-extender",
   "group": "CoE5SE",
@@ -8970,6 +9174,7 @@
   "args": {
    "Marsh Fever": "In double quotes, as the unit stats screen shows it."
   },
+  "declaredIn": "Anywhere",
   "doc": "Creates an affliction of your mod, shown on the unit stats screen. A Lua script gives it its effect.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/afflictions/#newaffliction",
   "group": "CoE5SE",
@@ -8978,6 +9183,20 @@
   ],
   "origin": "coe5se",
   "signature": "newaffliction \"Marsh Fever\""
+ },
+ "newblesspool": {
+  "args": {
+   "Gifts of the Valar": "In double quotes."
+  },
+  "declaredIn": "Anywhere",
+  "doc": "Creates a pool of bless effects, followed by addbless commands and end. A ritual draws from it with gainbless and the pool's name.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#newblesspool",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "newblesspool \"Gifts of the Valar\""
  },
  "newclass": {
   "docs": [
@@ -9008,6 +9227,7 @@
   "args": {
    "Uruk-hai": "Corpse type name in double quotes, case-insensitive."
   },
+  "declaredIn": "Anywhere",
   "doc": "Declares a new corpse type for your monsters to leave and your rituals and events to use.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#newcorpsekind",
   "group": "CoE5SE",
@@ -9021,6 +9241,7 @@
   "args": {
    "name": "In double quotes."
   },
+  "declaredIn": "Anywhere",
   "doc": "Creates a faction; its name shows wherever CoE5 names a player.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#newfaction",
   "group": "CoE5SE",
@@ -9090,6 +9311,7 @@
   "args": {
    "list": "The list's name, in double quotes."
   },
+  "declaredIn": "Anywhere",
   "doc": "Creates a list of commander names; naming the list again, in any mod, adds to it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/commander-names/#newnametype",
   "group": "CoE5SE",
@@ -9103,6 +9325,7 @@
   "args": {
    "name": "In double quotes, case-insensitive."
   },
+  "declaredIn": "Anywhere",
   "doc": "Creates a plane. No other plane may share its name, a vanilla plane's short name included.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#newplane",
   "group": "CoE5SE",
@@ -9167,6 +9390,7 @@
   "args": {
    "name": "Identifier used by events and Lua scripts: letters, digits, and _, starting with a letter."
   },
+  "declaredIn": "Anywhere",
   "doc": "Creates a setting on your mod's Mod Settings page.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#newsetting",
   "group": "CoE5SE",
@@ -9177,6 +9401,7 @@
   "signature": "newsetting <name>"
  },
  "newsettingheader": {
+  "declaredIn": "Anywhere",
   "doc": "Puts the onoff and key settings after it in a box with this title.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#newsettingheader",
   "group": "CoE5SE",
@@ -9190,6 +9415,7 @@
   "args": {
    "name": "Sub-page identifier: 1 to 32 letters, digits, and _, starting with a letter (unique per mod, case-insensitive)."
   },
+  "declaredIn": "Anywhere",
   "doc": "Puts the settings after it on a sub-page, up to the next newsettingpage.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#newsettingpage",
   "group": "CoE5SE",
@@ -9203,6 +9429,7 @@
   "args": {
    "name": "The spell's name, in double quotes (length limit)."
   },
+  "declaredIn": "Anywhere",
   "doc": "Creates a spell, followed by the commands that shape the spell.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spells/#newspell",
   "group": "CoE5SE",
@@ -9223,12 +9450,13 @@
    },
    {
     "args": {
-     "nbr": "Number of spells to teach."
+     "nbr": "Number of spells to teach (optional before a path, defaults to 1).",
+     "path": "The name of a game path, or of one made with newspellpath (optional)."
     },
     "context": "With numbers after it (CoE5SE)",
-    "doc": "After newitem or selectitem: using the item teaches this many new level 1 spells of the holder's own path, like a spell scroll.",
+    "doc": "After newitem or selectitem: using the item teaches this many new level 1 spells of the holder's path, or of the path given.",
     "origin": "coe5se",
-    "signature": "newspell1 <nbr>"
+    "signature": "newspell1 <nbr> [\"<path>\"]"
    }
   ],
   "group": "Ritual effects, restrictions, targeting, AI hints",
@@ -9249,7 +9477,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "After newitem or selectitem: using the item teaches this many new level 2 spells of the holder's own path, like a spell scroll.",
+    "doc": "After newitem or selectitem: using the item teaches this many new level 2 spells of the holder's path, or of the path given.",
     "origin": "coe5se",
     "signature": "newspell2"
    }
@@ -9272,7 +9500,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "After newitem or selectitem: using the item teaches this many new level 3 spells of the holder's own path, like a spell scroll.",
+    "doc": "After newitem or selectitem: using the item teaches this many new level 3 spells of the holder's path, or of the path given.",
     "origin": "coe5se",
     "signature": "newspell3"
    }
@@ -9288,6 +9516,7 @@
   "args": {
    "name": "The path's name, in double quotes (length limit)."
   },
+  "declaredIn": "Anywhere",
   "doc": "Creates a magic path. A name a vanilla or another mod's path already has shares that path.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spell-paths/#newspellpath",
   "group": "CoE5SE",
@@ -9301,6 +9530,7 @@
   "args": {
    "name": "The pack's name, in double quotes."
   },
+  "declaredIn": "Anywhere",
   "doc": "Starts a sprite pack: the pictures named by the spr lines right under it, one file or folder ending in / a line.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/terrain-scatter/#newspritepack",
   "group": "CoE5SE",
@@ -9556,6 +9786,7 @@
   "signature": "noeventvarreq <var>"
  },
  "noexplode": {
+  "declaredIn": "Weapon, Ritual, Anywhere",
   "doc": "Stops the weapon's damage die, or the dice of the addstring above, from exploding.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/noexplode/#noexplode",
   "forms": [
@@ -9653,6 +9884,7 @@
   "signature": "nofxherereq <fx nbr>"
  },
  "nogathererrec": {
+  "declaredIn": "Class, Terrain",
   "doc": "Adds twice the offer's chance, up to 10%, while none of the player's living commanders gathers a special resource.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/recruitment/#nogathererrec",
   "group": "CoE5SE",
@@ -9721,6 +9953,17 @@
   ],
   "origin": "vanilla",
   "signature": "noleader"
+ },
+ "nomercs": {
+  "declaredIn": "Class only",
+  "doc": "Mercenary bands, human wizards, human heroes, assassins and guild recruitment offers are not available to the class; `nomercs 0` makes them available again.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/classes/#nomercs",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "nomercs or nomercs 0"
  },
  "nomonelysiumreq": {
   "docs": [
@@ -9825,6 +10068,7 @@
   "signature": "nomonworldreq [<limit>]"
  },
  "nomultiplayer": {
+  "declaredIn": "Anywhere",
   "doc": "Keeps your whole mod, scripts and content, out of LAN games on every machine, so no other player needs it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-loading/#nomultiplayer",
   "group": "CoE5SE",
@@ -10170,6 +10414,7 @@
   "signature": "notforpoor"
  },
  "notsea": {
+  "declaredIn": "Spell only",
   "doc": "Stops units casting the spell at sea.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spell-modifiers/#notsea",
   "group": "CoE5SE",
@@ -10180,6 +10425,7 @@
   "signature": "notsea"
  },
  "notunderground": {
+  "declaredIn": "Spell only",
   "doc": "Stops units casting the spell underground.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spell-modifiers/#notunderground",
   "group": "CoE5SE",
@@ -10249,6 +10495,7 @@
   "args": {
    "trait": "A monster trait, movement or ability command, small, combatcaster, or tag \"<name>\"."
   },
+  "declaredIn": "Weapon only",
   "doc": "Makes the weapon affect only units with the trait.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#onlyaffects",
   "group": "CoE5SE",
@@ -10293,6 +10540,7 @@
   "signature": "onlyfriend"
  },
  "onoff": {
+  "declaredIn": "Setting only",
   "doc": "Makes the setting an on/off checkmark.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#onoff",
   "group": "CoE5SE",
@@ -10307,6 +10555,7 @@
    "number": "Option index starting at 0, with no gaps.",
    "text": "Option display text in double quotes."
   },
+  "declaredIn": "Setting only",
   "doc": "Adds an option to a choice setting.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#option",
   "group": "CoE5SE",
@@ -10320,6 +10569,7 @@
   "args": {
    "number": "Index of the option this tooltip describes."
   },
+  "declaredIn": "Setting only",
   "doc": "Sets an option's hover text.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#optiontip",
   "group": "CoE5SE",
@@ -10330,6 +10580,7 @@
   "signature": "optiontip <number> \"<text>\""
  },
  "or": {
+  "declaredIn": "Event only",
   "doc": "Between groups of triggers: the event holds when every trigger of one group holds.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/events/#or",
   "group": "CoE5SE",
@@ -10493,6 +10744,7 @@
   "args": {
    "name": "The parent setting's name."
   },
+  "declaredIn": "Setting only",
   "doc": "Puts an onoff or key setting under an onoff setting: one switch for a group. They are greyed out and off while it is off.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#parent",
   "group": "CoE5SE",
@@ -10529,6 +10781,7 @@
   "args": {
    "nbr": "A path number, 1 to 69."
   },
+  "declaredIn": "Spell only",
   "doc": "The spell's magic path: a game path's number, or a path's name in quotes. Needed.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spells/#path",
   "group": "CoE5SE",
@@ -10555,7 +10808,8 @@
   "signature": "pathboost <path>"
  },
  "personalmod": {
-  "doc": "Makes your mod personal in LAN games: each player may run their own copy or none, and its script runs only on its player's machine.",
+  "declaredIn": "Anywhere",
+  "doc": "Makes your mod personal in LAN games: each player may run a copy or none, and its script runs only on its player's machine.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-loading/#personalmod",
   "group": "CoE5SE",
   "kinds": [
@@ -10581,6 +10835,7 @@
   "signature": "petriaura <range>"
  },
  "petrifyres": {
+  "declaredIn": "Monster, Magic item",
   "doc": "Makes a petrify weapon's hit (dmgtype 24) do nothing to the monster; casters skip it as a target.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/immunities/#petrifyres",
   "group": "CoE5SE",
@@ -10678,6 +10933,7 @@
   ]
  },
  "planefile": {
+  "declaredIn": "Plane only",
   "doc": "Reads the plane's squares from a map file; with planelike too, only the file's square names and portals stay.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planefile",
   "group": "CoE5SE",
@@ -10691,6 +10947,7 @@
   "args": {
    "terrain": "A terrain number (0 to 32767) or name in double quotes."
   },
+  "declaredIn": "Plane only",
   "doc": "Sets the terrain every square starts as. Needed, unless the plane has planelike or planefile.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planefill",
   "group": "CoE5SE",
@@ -10701,6 +10958,7 @@
   "signature": "planefill <terrain>"
  },
  "planeicon": {
+  "declaredIn": "Plane only",
   "doc": "Sets the picture on the plane's map button, a 64 x 64 .tga or .png.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planeicon",
   "group": "CoE5SE",
@@ -10714,6 +10972,7 @@
   "args": {
    "plane": "\"Celestial\", \"Sky\", \"Agartha\", \"Inferno\", \"Hades\", \"Elemental\", or \"Void\"."
   },
+  "declaredIn": "Plane only",
   "doc": "Builds the plane the way vanilla builds that plane: its map, ground pictures and independents.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planelike",
   "group": "CoE5SE",
@@ -10741,6 +11000,7 @@
   "signature": "planeloc <plane nbr>"
  },
  "planepiece": {
+  "declaredIn": "Plane only",
   "doc": "Stamps a map file into the built plane.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planepiece",
   "group": "CoE5SE",
@@ -10754,6 +11014,7 @@
   "args": {
    "plane": "A vanilla plane name in double quotes, or off."
   },
+  "declaredIn": "Plane only",
   "doc": "Places that vanilla plane's independents on the plane, or none with off.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planepopulate",
   "group": "CoE5SE",
@@ -10773,7 +11034,7 @@
     "url": "https://www.illwinter.com/coe5/coe5modding.pdf#page=33"
    },
    {
-    "context": "With numbers after it (CoE5SE)",
+    "context": "With CoE5SE",
     "doc": "Takes a plane's name in double quotes where vanilla takes its number. Put the line in the .c5se or on a #!@ line.",
     "origin": "coe5se",
     "signature": "planereq \"<plane>\""
@@ -10794,6 +11055,7 @@
    "monster": "The target monster in double quotes, or \"\" to clear an existing shape.",
    "plane": "A modded plane by string."
   },
+  "declaredIn": "Monster only",
   "doc": "Makes this monster turn into the named monster on that plane, as elysiumshape does on Elysium.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planeshape",
   "group": "CoE5SE",
@@ -10824,6 +11086,7 @@
    "h": "Height in squares, 1 to 159.",
    "w": "Width in squares, 1 to 999."
   },
+  "declaredIn": "Plane only",
   "doc": "Sets the plane's width and height in squares. Needed unless planefile, or planelike Sky, Agartha, Hades or Inferno, gives the size.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planesize",
   "group": "CoE5SE",
@@ -10864,7 +11127,8 @@
    "chance": "Percent chance on each eligible square, 1 to 100.",
    "count": "Units per square (scales with Wilder)."
   },
-  "doc": "Gives the plane only these monsters, outside zones with their own.",
+  "declaredIn": "Plane only",
+  "doc": "Gives the plane only these monsters, outside zones that list monsters.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planeunits",
   "group": "CoE5SE",
   "kinds": [
@@ -10877,6 +11141,7 @@
   "args": {
    "radius": "Distance in squares from the piece's edge."
   },
+  "declaredIn": "Plane only",
   "doc": "Creates a zone around each copy of a planepiece file; the zone lines below act on it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planezone",
   "group": "CoE5SE",
@@ -10887,6 +11152,7 @@
   "signature": "planezone \"<name>\" around \"./<file>.coem\" <radius>"
  },
  "planezonepopulate": {
+  "declaredIn": "Plane only",
   "doc": "Places no independents in the zone.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planezonepopulate",
   "group": "CoE5SE",
@@ -10900,6 +11166,7 @@
   "args": {
    "terrain": "The terrain to replace, followed by the replacement, each as a terrain number or name in double quotes."
   },
+  "declaredIn": "Plane only",
   "doc": "Turns each square of the first terrain in the zone into the second.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planezoneswap",
   "group": "CoE5SE",
@@ -10914,6 +11181,7 @@
    "chance": "Percent chance on each eligible square, 1 to 100.",
    "count": "Units per square (scales with Wilder)."
   },
+  "declaredIn": "Plane only",
   "doc": "Gives the zone only these monsters instead of its independents.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/planes/#planezoneunits",
   "group": "CoE5SE",
@@ -11069,6 +11337,7 @@
   "signature": "poisonspikes <dmg>"
  },
  "polymorphres": {
+  "declaredIn": "Monster, Magic item",
   "doc": "Makes a polymorph weapon's hit (dmgtype 15) do nothing to the monster; casters skip it as a target.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/immunities/#polymorphres",
   "group": "CoE5SE",
@@ -11166,6 +11435,7 @@
   "args": {
    "level": "2 (like an Arch Bishop) or 3 (like a Cardinal)."
   },
+  "declaredIn": "Class, Terrain",
   "doc": "Sets the offer's chance to 0% unless the player's class or a living unit they own has at least this priest level.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/recruitment/#priestrec",
   "group": "CoE5SE",
@@ -11256,6 +11526,7 @@
   "signature": "primifier <value>"
  },
  "prioritylearn": {
+  "declaredIn": "Spell only",
   "doc": "A unit that starts with spells learns this one before the others of its path and level.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spell-modifiers/#prioritylearn",
   "group": "CoE5SE",
@@ -11428,6 +11699,7 @@
   "args": {
    "Fell Beast": "A vanilla type, a group (humanoid, animal, or all), or a custom corpse type in double quotes."
   },
+  "declaredIn": "Ritual only",
   "doc": "Like raisedead, but turns the corpses on the caster's square into this monster. A number after the name sets the max.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#raisecorpses",
   "group": "CoE5SE",
@@ -11465,6 +11737,7 @@
   "signature": "raisedead"
  },
  "randartifact": {
+  "declaredIn": "Ritual only",
   "doc": "Gives the caster a random magic item; with a group, from that group or from items in no group.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#randartifact",
   "forms": [
@@ -11517,6 +11790,7 @@
   "signature": "randitem <rare chance>"
  },
  "randitemloc": {
+  "declaredIn": "Ritual only",
   "doc": "Sets loc to a random square where a matching magic item is, on the ground or carried by a commander of an enemy player.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#randitemloc",
   "group": "CoE5SE",
@@ -11562,6 +11836,7 @@
   "signature": "randmisc <rare chance>"
  },
  "randnewitemloc": {
+  "declaredIn": "Ritual only",
   "doc": "Like randitemloc, but tries to find a square the caster's player cannot see first.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#randnewitemloc",
   "group": "CoE5SE",
@@ -11589,6 +11864,7 @@
   "signature": "randnewloc <terrain nbr>"
  },
  "randomequip": {
+  "declaredIn": "Ritual only",
   "doc": "Gives the caster one item, picked at random from the ritual's addstring \"|item\" lines.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#randomequip",
   "group": "CoE5SE",
@@ -11712,6 +11988,20 @@
   ],
   "origin": "vanilla",
   "signature": "range <nbr>"
+ },
+ "rangebonus": {
+  "args": {
+   "value": "The extra range."
+  },
+  "declaredIn": "Monster, Magic item",
+  "doc": "Adds this much range to the unit's weapons and battle spells of range 2 or more.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#rangebonus",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "rangebonus <value>"
  },
  "rangedweapon": {
   "docs": [
@@ -12243,6 +12533,20 @@
   "origin": "vanilla",
   "signature": "reformloc <terrain nbr>"
  },
+ "reformplane": {
+  "args": {
+   "plane": "A plane by string (vanilla or modded), or a vanilla plane's number from 0 to 9 (Plane Numbers in {{ manual: Monster Modding Numbers }})."
+  },
+  "declaredIn": "Monster, Magic item",
+  "doc": "Like `homeplane`, but the unit returns to this plane under its owner's control.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#reformplane",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "reformplane \"<plane>\", reformplane <plane nbr> or reformplane"
+ },
  "regeneration": {
   "docs": [
    {
@@ -12413,6 +12717,17 @@
   "origin": "vanilla",
   "signature": "removeanimalcorpses <nbr>"
  },
+ "removebless": {
+  "declaredIn": "Blessing pool only",
+  "doc": "Removes every addbless command for this effect from the pool.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#removebless",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "removebless awe"
+ },
  "removecorpses": {
   "docs": [
    {
@@ -12515,6 +12830,7 @@
    "ModName": "The other mod's .c5m filename without .c5m, case-sensitive (quote names containing spaces).",
    "minimum version": "The lowest modversion of that mod your mod works with."
   },
+  "declaredIn": "Anywhere",
   "doc": "Ensures that mod's DLLs and Lua scripts load before yours. Write it on a plain .c5m line; your mod loads without that mod.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-loading/#requires",
   "group": "CoE5SE",
@@ -12560,6 +12876,7 @@
   "signature": "resrestrict <res nbr>"
  },
  "restart": {
+  "declaredIn": "Setting only",
   "doc": "Asks the player to restart when they leave your page with the setting changed.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#restart",
   "group": "CoE5SE",
@@ -12691,6 +13008,7 @@
   "args": {
    "name": "In double quotes (length limit), shared by every mod."
   },
+  "declaredIn": "Ritual only",
   "doc": "Puts the ritual in a menu, one line of the ritual screen that opens every ritual sharing its name.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#ritualmenu",
   "group": "CoE5SE",
@@ -13065,6 +13383,20 @@
   "origin": "vanilla",
   "signature": "seepast"
  },
+ "selectblesspool": {
+  "args": {
+   "Blessed": "A pool by string: a mod's pool, \"Blessed\" or \"Dark Blessing\"."
+  },
+  "declaredIn": "Anywhere",
+  "doc": "Selects a pool to change: a mod's pool, or vanilla's \"Blessed\" or \"Dark Blessing\". Its addbless, removebless and clearblesspool commands follow it, then end.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#selectblesspool",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectblesspool \"Blessed\""
+ },
  "selectclass": {
   "docs": [
    {
@@ -13163,6 +13495,7 @@
   "args": {
    "nbr": "A path number."
   },
+  "declaredIn": "Anywhere",
   "doc": "Selects a path to rename for every mod; follow it with vanilla's name line.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spell-paths/#selectspellpath",
   "group": "CoE5SE",
@@ -13810,7 +14143,8 @@
   "signature": "slow"
  },
  "slowcast": {
-  "doc": "Makes the spell take 2 combat rounds to cast.",
+  "declaredIn": "Spell only",
+  "doc": "Makes the spell slow to cast: the caster prepares it with one attack and casts it with the next.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spell-modifiers/#slowcast",
   "group": "CoE5SE",
   "kinds": [
@@ -13820,6 +14154,7 @@
   "signature": "slowcast"
  },
  "small": {
+  "declaredIn": "Monster, Magic item",
   "doc": "Makes the unit small: a Soulless raised from it is a Little Soulless. small 0 takes it off.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#small",
   "group": "CoE5SE",
@@ -14937,6 +15272,7 @@
   "args": {
    "name": "Tag name in double quotes (length limit), shared across all mods."
   },
+  "declaredIn": "Monster, Magic item",
   "doc": "Tags the monster for a weapon's onlyaffects, doesntaffect or doubledmgvs tag \"<name>\", or the magic item for randitemloc.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#tag",
   "group": "CoE5SE",
@@ -15221,6 +15557,7 @@
    "size": "The piece's height, 1 to 200 percent of a square.",
    "version": "snow, cold or snowcold, as for terrainscatter."
   },
+  "declaredIn": "Terrain only",
   "doc": "Draws one still piece of the pack in the middle of each square of the selected terrain, as the game draws its towers.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/terrain-scatter/#terraincenter",
   "group": "CoE5SE",
@@ -15276,6 +15613,7 @@
    "sway": "How far the pieces sway, 0 (still) to 500 percent of Forest's trees.",
    "version": "snow (snow ground: below temperature 1, so most Forest on Elysium in Winter), cold (a cold square) or snowcold (snow ground on a cold square)."
   },
+  "declaredIn": "Terrain only",
   "doc": "Scatters the pack's pictures over each square of the selected terrain, as the game scatters Forest's trees; cold, snow or snowcold makes a version.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/terrain-scatter/#terrainscatter",
   "group": "CoE5SE",
@@ -15402,6 +15740,7 @@
   "signature": "tiny"
  },
  "tip": {
+  "declaredIn": "Setting only",
   "doc": "Sets the hover text of an onoff or key setting.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#tip",
   "group": "CoE5SE",
@@ -15412,6 +15751,7 @@
   "signature": "tip \"<text>\""
  },
  "towerrec": {
+  "declaredIn": "Class only",
   "doc": "After recterr -81 to -84 in a class list: lets the offer also recruit at towers once the player owns that gem's location.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/recruitment/#towerrec",
   "group": "CoE5SE",
@@ -15618,7 +15958,8 @@
   "signature": "transport <value>"
  },
  "transportair": {
-  "doc": "Like transportland, in the Sky and over water; with transportland too, a flying monster takes its army over water and into the Sky.",
+  "declaredIn": "Monster only",
+  "doc": "Like transportland, in the Sky and over water. A flying monster takes its army into the Sky and back; with transportland, from land over water.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/vehicles/#transportair",
   "group": "CoE5SE",
   "kinds": [
@@ -15628,6 +15969,7 @@
   "signature": "transportair"
  },
  "transportheart": {
+  "declaredIn": "Monster only",
   "doc": "Names the deck's object the monster is lost with, as a ship sinks with its hull. Needs transportmap.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/vehicles/#transportheart",
   "group": "CoE5SE",
@@ -15638,6 +15980,7 @@
   "signature": "transportheart"
  },
  "transportland": {
+  "declaredIn": "Monster only",
   "doc": "Makes the monster carry its army on land, as a ship at sea; vanilla transport sets its places. 0 takes it off.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/vehicles/#transportland",
   "group": "CoE5SE",
@@ -15648,6 +15991,7 @@
   "signature": "transportland"
  },
  "transportmap": {
+  "declaredIn": "Monster only",
   "doc": "Gives the monster a deck in battle: this battle map's objects, which its army boards, as vanilla ships do at sea.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/vehicles/#transportmap",
   "group": "CoE5SE",
@@ -15658,7 +16002,8 @@
   "signature": "transportmap"
  },
  "transportterrain": {
-  "doc": "Lets the monster's owner recruit on its square as if it held a citadel of this terrain, once a month.",
+  "declaredIn": "Monster only",
+  "doc": "Lets the monster's owner recruit on its square as if it held a citadel of this terrain, once a turn.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/vehicles/#transportterrain",
   "group": "CoE5SE",
   "kinds": [
@@ -16008,6 +16353,7 @@
   "args": {
    "name": "Group name in double quotes (length limit), shared across all mods."
   },
+  "declaredIn": "Monster only",
   "doc": "Like unique, but every monster with the same group name counts as one unique monster: only one of the group in the entire world.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#uniquegroup",
   "group": "CoE5SE",
@@ -16068,6 +16414,7 @@
   "signature": "useable"
  },
  "useableitem": {
+  "declaredIn": "Magic item only",
   "doc": "After newitem or selectitem: the holder can use the item and keep it, like a tome. useableitem 0 takes it off.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#useableitem",
   "group": "CoE5SE",
@@ -16078,6 +16425,7 @@
   "signature": "useableitem"
  },
  "usebeanstalk": {
+  "declaredIn": "Magic item only",
   "doc": "After newitem or selectitem: using the item grows a beanstalk with a portal to the plane above, like the Magic Bean.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#usebeanstalk",
   "group": "CoE5SE",
@@ -16088,6 +16436,7 @@
   "signature": "usebeanstalk"
  },
  "usebreakseal": {
+  "declaredIn": "Magic item only",
   "doc": "After newitem or selectitem: using the item breaks one of the seven seals, like the Heavenly Seal.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#usebreakseal",
   "group": "CoE5SE",
@@ -16101,6 +16450,7 @@
   "args": {
    "terrain nbr": "A terrain number, or a negative number from the Negative Terrain Numbers table in {{ manual: Monster Modding Numbers }}."
   },
+  "declaredIn": "Magic item only",
   "doc": "After newitem or selectitem: the item can only be used on this terrain, like the Magic Bean.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#useonlyin",
   "group": "CoE5SE",
@@ -16111,6 +16461,7 @@
   "signature": "useonlyin <terrain nbr>"
  },
  "usepit": {
+  "declaredIn": "Magic item only",
   "doc": "After newitem or selectitem: using the item digs a pit with a portal to a plane below, like the Portable Pit.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#usepit",
   "group": "CoE5SE",
@@ -16124,6 +16475,7 @@
   "args": {
    "terrain nbr": "A terrain number, or a negative number from the Negative Terrain Numbers table in {{ manual: Monster Modding Numbers }}."
   },
+  "declaredIn": "Magic item only",
   "doc": "After newitem or selectitem: using the item takes the army to this terrain and back to Elysium, like the Tome of Afterlife.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#useplanetravel",
   "group": "CoE5SE",
@@ -16137,7 +16489,8 @@
   "args": {
    "terrain nbr": "A terrain number, or a negative number from the Negative Terrain Numbers table in {{ manual: Monster Modding Numbers }}."
   },
-  "doc": "After newitem or selectitem: using the item shows its player every square of this terrain, like the Map of Kokytos.",
+  "declaredIn": "Magic item only",
+  "doc": "After newitem or selectitem: using the item reveals each square of this terrain at a 10% chance, with the 8 squares around it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#usereveal",
   "group": "CoE5SE",
   "kinds": [
@@ -16150,6 +16503,7 @@
   "args": {
    "terrain nbr": "A terrain number, or a negative number from the Negative Terrain Numbers table in {{ manual: Monster Modding Numbers }}."
   },
+  "declaredIn": "Magic item only",
   "doc": "After newitem or selectitem: using the item teleports the whole army to this terrain, like the Scroll of Astral Travel.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#useteleport",
   "group": "CoE5SE",
@@ -16599,6 +16953,7 @@
    "dmg": "The damage.",
    "weapon": "The weapon's name."
   },
+  "declaredIn": "Spell only",
   "doc": "Sets the weapon the spell casts and its damage, as meleeweapon does for a monster.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spells/#weapon",
   "group": "CoE5SE",
@@ -16653,7 +17008,8 @@
   "signature": "weed <nbr>"
  },
  "wildspawn": {
-  "doc": "In a selectterr block: lets Call of the Wild spawn its animals on squares of this terrain the way it does on Forest.",
+  "declaredIn": "Terrain only",
+  "doc": "In a selectterr block: lets Lord of the Wild spawn its animals on squares of this terrain the way it does on Forest.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/terrain-scatter/#wildspawn",
   "group": "CoE5SE",
   "kinds": [

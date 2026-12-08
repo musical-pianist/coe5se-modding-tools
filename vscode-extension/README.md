@@ -16,7 +16,7 @@ CoE5 Modding validates your Conquest of Elysium 5 .c5m and .c5se files as you wr
 - **Autocomplete.** The extension offers the mod commands valid in the block you are in, vanilla and CoE5SE. Inside quotes, it offers monsters, weapons, items, spells, rituals, magic paths and classes by string, both vanilla and those your mod declares.
 - **Hover documentation.** A mod command's hover gives its signature, what it does and each argument by name, linked to its CoE5SE docs entry or, where the manual covers it, its page in Illwinter's modding manual. A number's hover gives its meaning from the 20 number tables in the manual and the docs site, from plane numbers to damage types.
 - **Go to definition.** Jump from any name in quotes to the line in your mod that declares it.
-- **Event branches.** `if`, `elseif` and `else` each take their own colour, so every decision tree in your events reads at a glance.
+- **Event branches.** `if`, `elseif` and `else` each take their colour, so every decision tree in your events reads at a glance.
 
 Every CoE5SE mod command is documented on the [CoE5SE docs site](https://musical-pianist.github.io/coe5se-docs/).
 

@@ -79,7 +79,7 @@ function isSidecar(doc) {
 	return doc.fileName.toLowerCase().endsWith(".c5se");
 }
 
-// Whether a .c5se is a mod's own, <ModName>.c5se next to <ModName>.c5m: only it, and the .c5m's #!@ lines,
+// Whether a .c5se is a mod's, <ModName>.c5se next to <ModName>.c5m: only it, and the .c5m's #!@ lines,
 // can include another .c5se.
 function isModSidecar(fileName) {
 	return fs.existsSync(fileName.replace(/\.c5se$/i, ".c5m"));
@@ -361,6 +361,7 @@ function docMarkdown(word, entry, block, values) {
 		md.appendMarkdown(`**CoE5SE command.** ${chosen.doc || ""}`);
 		const others = (entry.forms || []).filter((f) => f !== chosen).map((f) => `\`${f.signature}\``);
 		if (others.length) md.appendMarkdown(`\n\nAlso: ${others.join(", ")}`);
+		if (entry.declaredIn) md.appendMarkdown(`\n\nDeclared in: ${entry.declaredIn}`);   // the places it works, as its docs entry opens
 		if (entry.docsUrl) md.appendMarkdown(`\n\n[Docs](${entry.docsUrl})`);
 	} else if (docs.length) {
 		docs.forEach((d, i) => {
@@ -473,7 +474,7 @@ function nameKindFor(word) {
 }
 
 // ---- Branch colours -----------------------------------------------------------------------------
-// if, elseif and else, the event branch words, each in a bold colour of its own on any theme, so where a
+// if, elseif and else, the event branch words, each in a separate bold colour on any theme, so where a
 // branch starts is clear. The docs site colours them the same.
 const BRANCH_COLOURS = { if: "#00c853", elseif: "#ff9f1c", else: "#e040fb" };
 
