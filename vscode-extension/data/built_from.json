@@ -1,5 +1,5 @@
 {
- "commit": "a9cd6f9064f17e274e8426fc11cc7f4b02004b84",
+ "commit": "ee923b6654aa1a1af587f0dd7959279ef799741d",
  "sources": {
   "coe5data-v5.33/Class Data v5.33.c5m": "384a4b8b5df7433c9c6215aea20d67fa6c6c4d655f58c1a081eb282ca23243d3",
   "coe5data-v5.33/How to install CoE syntax highlighting for Notepad++.txt": "cbd47861c6809c7220c64f7ae92b83e5da0da4314d6ae7193036d58330d258a3",
@@ -13,8 +13,8 @@
   "coe5data-v5.33/Weapon Data v5.33.c5m": "536e717c3395cd0c5618634c62a2d649e417dc99a08f8e4cbbe2180d734777bb",
   "docs/commands-page/afflictions.md": "3e55eddd84143d964812ab65e163124c9fcf5376a814e0a7f13f3c57774f1614",
   "docs/commands-page/army-healing.md": "1635dec2389ce4265b68e3ed688bc57a32114eefb9879c17b6c07e38eaf13ddf",
-  "docs/commands-page/blessing-pools.md": "bcbe1e7b9ee93ebb6b1c6627ce7a6d9ecc3cc5d9f579d07009ce914539306a1e",
-  "docs/commands-page/classes.md": "50910599429cce4407401fd3ea78648188033e3f78c9263d0452fc9fb8ee9c99",
+  "docs/commands-page/blessing-pools.md": "e258cb2ca4c54d971f36be91beb5e89ffae26e9b864a1b83a9ba0b8ffbcf5dcb",
+  "docs/commands-page/classes.md": "c3218eded142cec242f999102e52d287e91ec7bb6b4942862407419e4236c4df",
   "docs/commands-page/commander-names.md": "a59bc02ebaa920c5720ca3b541d35a8018aa9101e2702f119c3d09bd2151f44b",
   "docs/commands-page/corpses.md": "dbbfc40cf1999cc74266b9178cca395f535e98d2e43ac0fd6914a34e9f70f0da",
   "docs/commands-page/events.md": "3b3527dcf5ca1271dc7a69e1a70ea0b6360334171d21b0e553961d01bb320fa0",
@@ -29,7 +29,7 @@
   "docs/commands-page/mod-loading.md": "10aa62347797640e4b99511112b81875cc76d81d0453d734fa6be9fe3b16fa9f",
   "docs/commands-page/mod-settings.md": "7d4348ec31cb57329acb3e1fda87f30522264964086e6af9116d335f93b6d6a1",
   "docs/commands-page/monster-names.md": "38a3c1229387c5f4e02285e4c70a1ce8f490023078f4e66ad23e1517bc6ffd55",
-  "docs/commands-page/monster-traits.md": "0252f0962806a919ca78d5f3d1915f29efeea8a55f8bc1dc818d6169dd699db5",
+  "docs/commands-page/monster-traits.md": "3aa29efac51cdc29eac400330debc690e6afe21e2bcf21ee769f58406b16ef00",
   "docs/commands-page/noexplode.md": "5d9f7d3666476c8b0cf43c5887c4622ac955361b8c5002ba91f1adde2bb26eff",
   "docs/commands-page/other-commands.md": "4d3e12637558099a8afc3453b89db6d1443b10b1117c2fea1e4d8151c673e5f0",
   "docs/commands-page/planes.md": "549affefe234a90ff6662baa0b0169001b31cd35e16e898cfd3ccc5761e6556b",
@@ -40,9 +40,9 @@
   "docs/commands-page/spells.md": "8d586fc945c84412509100ade57970c290d1dd534ce5f2ba0fd9f172b2c6177c",
   "docs/commands-page/terrain-looks.md": "b714034116fb36ea3eff09a918c88cb8b65bc687f12d82b5971d553a4b0cdc1e",
   "docs/commands-page/terrain-scatter.md": "0380495b1f9df14b5d099ac0c2d2d1f9a169b8fb6f217ffcd2b00c901daf1623",
-  "docs/commands-page/vehicles.md": "ea22909509ff09af04a7b32a099234ffd711549acc3f51dcf6363bde61783b72",
+  "docs/commands-page/vehicles.md": "c00f64891f0de2bfcb1e338b20df8d9e5a4dd7b7aa44600379e2ac9d2b171377",
   "docs/commands-page/weapon-traits.md": "f69a3ca673e3f78538f0578e13087731b6acb068503ee19c7b7f95e9e8133da2",
-  "docs/guides/coe5se-reference.md": "5c11d88d4506b018107c5dcd3400e2d02f7094fb633001a776c873032885a795",
+  "docs/guides/coe5se-reference.md": "67c3d52eda7e5dc1792616f9e9a2ceef3185d68d6fda371d8d0e3aa0e488b2da",
   "mod-docs/classes.md": "ad6936afdbc16bcc056af4187d6989ea20efe31ce2b45a59e07f0c3d633cd4eb",
   "mod-docs/events.md": "43f118d8c9478031a38d8f13ae4773f000783cd6c73528e24640d477c6293420",
   "mod-docs/index.md": "7ad1e11cd57c62ec256cc48ff25c3587d14253c93ac05d4d0644f3b9d4e9fc40",
@@ -55,8 +55,8 @@
   "mods/CoE5SE/dll/ritual_expansion.h": "c2478a12ac1591ec7b50b11bef58b1d05e465e7941df2ae4e499ded5552895c1",
   "notes/c5m-commands.txt": "e24d8fac61ccdb64016708e086561dd29f2cb918e0d05983ebd8e40e110c6a77",
   "notes/world/terrain-looks.md": "c09b68be2cd05bec667d6c3662ed13dc80188841d7adc79fc7707e1d2b9de4d9",
-  "shared/game_addresses.h": "cb2294b2033c0dabbe21c108a29055aeb2852dffa7336c853d86addeb5711ef4",
-  "tools/vscode-coe5se/hovers.json": "6d5233b272b48b0edd397647a5f02f2d53382a11ad2ad9728856118ce5a6100b",
+  "shared/game_addresses.h": "a0dccb5119b80720fc930decda2c273b74e0d43e275f2126f7c245bab976b0d2",
+  "tools/vscode-coe5se/hovers.json": "c339098d6a9cad12f59dc6258836da8ecb55f184f84aa55dbf9e620cdaef1418",
   "tools/vscode-coe5se/manual_pages.json": "246e436036c3d42f202a89cbb309808efccbd7a4db779e1f9e72feef20a69f84"
  }
 }
