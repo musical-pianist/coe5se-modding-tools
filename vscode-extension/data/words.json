@@ -1897,6 +1897,81 @@
   "origin": "vanilla",
   "signature": "centspawn <value>"
  },
+ "chain": {
+  "declaredIn": "Weapon only",
+  "doc": "If the weapon wounds its target, the closest other enemy within the weapon's range of it is also hit, once.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chain",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "chain"
+ },
+ "chainall": {
+  "declaredIn": "Weapon only",
+  "doc": "chain carries on to the closest unit of either side, never the attacker.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainall",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "chainall"
+ },
+ "chainchance": {
+  "args": {
+   "percent": "Chance from 1 to 100."
+  },
+  "declaredIn": "Weapon only",
+  "doc": "The chance for chain to carry on, 1 to 100, rolled each time the weapon wounds a unit. Without it, chain always carries on.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainchance",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "chainchance <percent>, 1 to 100"
+ },
+ "chainfriend": {
+  "declaredIn": "Weapon only",
+  "doc": "chain carries on to the attacker's side only, never the attacker.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainfriend",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "chainfriend"
+ },
+ "chainfrom": {
+  "args": {
+   "trait": "A monster trait, movement or ability command, small, combatcaster, fullhp, or tag \"<name>\"."
+  },
+  "declaredIn": "Weapon only",
+  "doc": "chain carries on only from wounded units with this trait. fullhp: at full Hit Points before the hit. Repeat it for more.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainfrom",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "chainfrom <trait>"
+ },
+ "chainrange": {
+  "args": {
+   "squares": "Range in squares, from 1 to 999."
+  },
+  "declaredIn": "Weapon only",
+  "doc": "How far from the wounded unit chain can reach, 1 to 999 squares. Without it, the weapon's range.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainrange",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "chainrange <squares>, 1 to 999"
+ },
  "chance": {
   "docs": [
    {
@@ -3528,7 +3603,7 @@
  },
  "doesntaffect": {
   "args": {
-   "trait": "A monster trait, movement or ability command, small, combatcaster, or tag \"<name>\"."
+   "trait": "A monster trait, movement or ability command, small, combatcaster, fullhp, or tag \"<name>\"."
   },
   "declaredIn": "Weapon only",
   "doc": "Makes units with the trait unaffected by the weapon.",
@@ -3542,7 +3617,7 @@
  },
  "doubledmgvs": {
   "args": {
-   "trait": "A monster trait, movement or ability command, small, combatcaster, or tag \"<name>\"."
+   "trait": "A monster trait, movement or ability command, small, combatcaster, fullhp, or tag \"<name>\"."
   },
   "declaredIn": "Weapon only",
   "doc": "Doubles the weapon's damage against units with the trait.",
@@ -4892,6 +4967,12 @@
     "context": "Terrain",
     "doc": "The terrain counts as forest for the purposes of abilities like Forest Stealth.",
     "origin": "vanilla",
+    "signature": "forest"
+   },
+   {
+    "context": "With CoE5SE",
+    "doc": "Gives the unit Forest Move: an army whose units all have it pays 2 action points less for forest squares, to a minimum of 1.",
+    "origin": "coe5se",
     "signature": "forest"
    }
   ],
@@ -6440,7 +6521,7 @@
      "nbr or ./file": "A vanilla icon number from res.trs (for example, 32 for a gold star on a red disc, or 211 for Magic Shield)."
     },
     "context": "With numbers after it (CoE5SE)",
-    "doc": "After newaffliction: the affliction's icon on the unit stats screen; left out, the Diseased icon.",
+    "doc": "In a newaffliction block: the affliction's icon on the unit stats screen; left out, the Diseased icon.",
     "origin": "coe5se",
     "signature": "icon <nbr> | \"./<file>\""
    }
@@ -6891,6 +6972,17 @@
   ],
   "origin": "vanilla",
   "signature": "itemwep \"weapon name\""
+ },
+ "jungle": {
+  "declaredIn": "Monster, Magic item",
+  "doc": "Gives the unit Jungle Move: an army whose units all have it pays 2 action points less for jungle squares, to a minimum of 1.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#jungle",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "jungle"
  },
  "jungle1": {
   "docs": [
@@ -8367,6 +8459,17 @@
   ],
   "origin": "vanilla",
   "signature": "minospawn <value>"
+ },
+ "minrange": {
+  "declaredIn": "Weapon only",
+  "doc": "Sets the minimum range of the weapon. It never targets a unit closer than this.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#minrange",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "minrange"
  },
  "minterrains": {
   "docs": [
@@ -10499,7 +10602,7 @@
  },
  "onlyaffects": {
   "args": {
-   "trait": "A monster trait, movement or ability command, small, combatcaster, or tag \"<name>\"."
+   "trait": "A monster trait, movement or ability command, small, combatcaster, fullhp, or tag \"<name>\"."
   },
   "declaredIn": "Weapon only",
   "doc": "Makes the weapon affect only units with the trait.",
