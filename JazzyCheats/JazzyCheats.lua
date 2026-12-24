@@ -1,13 +1,13 @@
--- Jazzy Cheats: five lines in the Game Menu's own "Cheats" section, for the player whose turn
+-- Jazzy Cheats: five lines in the Game Menu's "Cheats" section, for the player whose turn
 -- it is. "Resources" opens a screen that gives 10 or 100 of one resource per click, or 5000 of
 -- each with one line. "Units" lists the units of the player's class with their pictures; a click
 -- on one closes the menu, and the next left click on a map square places 1 or 10 of it there.
 -- "Reveal Map" puts every plane in view until the player's next turn. "Unlimited actions" makes
 -- everything the player's commanders and armies do (moves, rituals, ceremonies, items, sites, orders) cost no
 -- action points until the turn ends, battles and ambushes aside. "Events", last, lists the
--- game's own world events, which a click queues for the end of the turn with their own tests passed,
+-- game's world events, which a click queues for the end of the turn with their tests passed,
 -- and every enabled mod's events, which a click runs with their triggers skipped. Two lines under the
--- selected commander's orders on the map, each turned off by its own setting: "Restore movement
+-- selected commander's orders on the map, each turned off by its setting: "Restore movement
 -- (cheat)" gives every unit on the next left-clicked square its action points back, and
 -- "Teleport (cheat)" moves the commander and his army to the next left-clicked square, as a
 -- teleport ritual does, for no action points. While either waits for a square its line reads
@@ -31,10 +31,10 @@ local function openResources()
     coe5.ui.sectionBegin("Amount")
     for i, a in ipairs(AMOUNTS) do coe5.ui.choice(ID_AMOUNT_FIRST + i - 1, a == amount, tostring(a)) end
     coe5.ui.sectionEnd()
-    coe5.ui.sectionBegin("Give to " .. coe5.get("slotName", player))
+    coe5.ui.sectionBegin("Give to " .. coe5.get("playerName", player))
     for r = 0, RESOURCE_LAST do
       local name = coe5.get("resourceName", r) or ("Resource " .. r)
-      coe5.ui.text(ID_RESOURCE_FIRST + r, string.format("%s: %d", name, coe5.get("slotResource", player, r)))
+      coe5.ui.text(ID_RESOURCE_FIRST + r, string.format("%s: %d", name, coe5.get("playerResource", player, r)))
       coe5.ui.tooltip(string.format("Add %d %s", amount, name))
     end
     coe5.ui.sectionEnd()
@@ -50,14 +50,14 @@ local function openResources()
     if id >= ID_AMOUNT_FIRST and id < ID_AMOUNT_FIRST + #AMOUNTS then amount = AMOUNTS[id - ID_AMOUNT_FIRST + 1] end
     if id >= ID_RESOURCE_FIRST and id <= ID_RESOURCE_FIRST + RESOURCE_LAST then
       local r = id - ID_RESOURCE_FIRST
-      local total = coe5.get("slotResource", player, r) + amount
-      coe5.set("slotResource", player, r, total)
+      local total = coe5.get("playerResource", player, r) + amount
+      coe5.set("playerResource", player, r, total)
       coe5.log(string.format("resource_given slot=%d resource=%d amount=%d total=%d", player, r, amount, total))
     end
     if id == ID_ALL_RESOURCES then
       for r = 0, RESOURCE_LAST do
-        local total = coe5.get("slotResource", player, r) + ALL_RESOURCES_AMOUNT
-        coe5.set("slotResource", player, r, total)
+        local total = coe5.get("playerResource", player, r) + ALL_RESOURCES_AMOUNT
+        coe5.set("playerResource", player, r, total)
         coe5.log(string.format("resource_given slot=%d resource=%d amount=%d total=%d", player, r, ALL_RESOURCES_AMOUNT, total))
       end
     end
@@ -157,7 +157,7 @@ local ID_UNIT_FIRST = 1000        -- the list's unit i is row ID_UNIT_FIRST + i
 local UNITS_PER_PAGE = 8          -- two-line rows a page: they fit the 600-high UI under the Amount section
 local RECRUIT_OFFERS = 160        -- classRecruitName's offers, 0-159
 local START_ARMY_LINES = 16       -- classStartArmy's lines, 0-15
-local KNOWN_RITUALS = 64          -- commanderRitual's slots, 0-63
+local KNOWN_RITUALS = pcall(coe5.get, "commanderRitual", 0, 95) and 96 or 64   -- commanderRitual's slots: 0-95, or 0-63 on an older CoE5SE
 local RITUAL_STRINGS = 58         -- ritualString's results, 0-57
 local COMMANDER_RECORDS = 9990    -- commanderUnit's records, 0-9989
 local UNIT_RECORDS = 99000        -- unitOwner's records, 0-98999
@@ -362,7 +362,7 @@ end
 -- The Units screen. Returns true when the player picked a unit to place, so the Game Menu closes.
 local function openUnits()
   local player = coe5.get("activePlayer")
-  local class = coe5.get("slotClass", player)
+  local class = coe5.get("playerClass", player)
   local allUnits = unitList(player, class)
   if not allUnits then return false end
   local hasRitualUnits = #allUnits > 0 and allUnits[#allUnits].section == SECTION_RITUALS
@@ -440,7 +440,7 @@ local function openUnits()
     if id == ID_PREVIOUS_PAGE then unitPage = (unitPage - 1) % pages end
     if id == ID_NEXT_PAGE then unitPage = (unitPage + 1) % pages end
     if id == ID_SEARCH and not search.live and searchMonster then
-      -- The game's own text box; Cancel or Esc (nil) keeps the search there was, empty text clears
+      -- The game's text box; Cancel or Esc (nil) keeps the search there was, empty text clears
       -- it. The prompt sits between the picture and the field, so it stays short to fit the box.
       local text = coe5.ui.nameBox("Search units", "Name:",
         coe5.get("monsterSprite", searchMonster), SEARCH_LENGTH)
@@ -479,10 +479,10 @@ coe5.addGameMenuLine{
 }
 
 -- ---- Events -------------------------------------------------------------------------------------
--- Two lists, a page at a time, under one search: "Game events", the game's own world events
+-- Two lists, a page at a time, under one search: "Game events", the game's world events
 -- (coe5.gameEvents), and "Mods' events", every enabled mod's playerevent and squareevent
 -- (coe5.modEvents). A game event's click queues it for the end of the turn (coe5.queueGameEvent):
--- the game's month update fires it with its own tests passed, and the screen stays up, the row then
+-- the game's month update fires it with its tests passed, and the screen stays up, the row then
 -- marked queued. A mod's playerevent runs at once (coe5.runModEvent) and closes the menu; a
 -- squareevent closes it and waits for a left click on a map square, as a picked unit does. Each
 -- list is always EVENT_ROWS rows in the game's stripes, a short page's last ones empty stripes as
@@ -500,8 +500,8 @@ local EVENT_NEXT_X = 160          -- the page line's "Next page", right of "Prev
 local EVENT_LABEL_MAX = 80        -- a row's characters before "...", so a row never wraps
 local EVENTS_SCREEN_WIDTH = 440   -- the screen's width in UI units: 64 characters fit on one line
 local EVENT_ROW_WIDTH = 440       -- a row's stripe: the screen's width, the section's inside
-local EVENT_TEXT_X = 0            -- a row's text, at the section's own text x (the Search line's)
--- The game's own row stripes (its row stripe table, read from the exe): the monster picker's on a
+local EVENT_TEXT_X = 0            -- a row's text, at the section's text x (the Search line's)
+-- The game's row stripes (its row stripe table, read from the exe): the monster picker's on a
 -- parchment section take turns of none and this faint red-brown; Load Game's stronger one marks a
 -- queued row.
 local EVENT_STRIPE = {0.7, 0.3, 0.2, 0.1}
@@ -537,7 +537,8 @@ local function modEventGist(e)
     local word = line:match("^(%S+)")
     if line ~= "" and not line:find("^[+-]") and not line:find("^#") and not GIST_SKIP[word] then
       if line:find('"') then return line end
-      local terrain = word == "alterterrain" and tonumber(line:match("^%S+%s+(%-?%d+)"))
+      -- A line with several terrains, which CoE5SE draws one of, keeps its numbers.
+      local terrain = word == "alterterrain" and tonumber((line:gsub("%s*#.*$", "")):match("^%S+%s+(%-?%d+)$"))
       local name = terrain and terrain >= 0 and terrain <= coe5.get("terrainLastIndex") and coe5.get("terrainName", terrain)
       if name and name ~= "" then line = "alterterrain " .. name end   -- the terrain's name says more than its number
       first = first or line
@@ -737,7 +738,7 @@ end
 local function openEvents()
   local player = coe5.get("activePlayer")
   local gameRows, modRows = gameEventRows(), modEventRows()
-  local class = coe5.get("slotClass", player)
+  local class = coe5.get("playerClass", player)
   local searchMonster = coe5.findMonster(coe5.get("classLeader", class) or "")
   local search = newSearch()
   local filter, gameShown, modShown
@@ -748,7 +749,7 @@ local function openEvents()
   applyFilter()
   while true do
     coe5.ui.screenBegin("Events")
-    coe5.ui.screenWidth(EVENTS_SCREEN_WIDTH)
+    coe5.ui.setScreenWidth(EVENTS_SCREEN_WIDTH)
     do
       if readSearch(search) then endSearch(search) return false end
       if search.changed then
@@ -819,12 +820,12 @@ local function stopPlacing(reason)
 end
 
 -- Why the player can't place a unit on (x, y), or nil: a square they haven't seen, or one holding
--- another player's army, unless that player is on their team. The game's own spawns check none of
+-- another player's army, unless that player is on their team. The game's spawns check none of
 -- this; the mod does, so the cheat stays within what the player could reach.
 local function sameTeam(a, b)
   if a < 0 or a > 31 then return false end
-  local team = coe5.get("slotTeam", a)
-  return team >= 0 and team == coe5.get("slotTeam", b)
+  local team = coe5.get("playerTeam", a)
+  return team >= 0 and team == coe5.get("playerTeam", b)
 end
 local function placeProblem(player, x, y)
   if coe5.get("squareSeen", player, x, y) <= 1 then return "not_seen", "Square not seen" end
@@ -902,7 +903,7 @@ local function stopRestoring(reason)
   restoring = nil
 end
 
--- Whether the Restore movement lines may show: the setting on and the player's own commander selected.
+-- Whether the Restore movement lines may show: the setting on and the player's commander selected.
 local function restoreLinesShown()
   return coe5.setting("restore_movement") == true and ownCommanderPlayer(coe5.get("selectedCommander")) ~= nil
 end
@@ -975,7 +976,7 @@ end
 -- A line under the selected commander's orders on the map, while the "teleport" setting is on (its
 -- default): a click on it, then a left click on a map square, moves the commander and every unit
 -- following him on his square there, on any plane, through coe5.teleportCommander, the teleport
--- ritual's own call. A free square costs no action points. On a square where the army meets another
+-- ritual's call. A free square costs no action points. On a square where the army meets another
 -- at war the game spends all of them, as walking in does, and the battle is fought after the move.
 -- The mod refuses a square the player hasn't seen, terrain the army couldn't walk onto (the game's
 -- teleport checks none, so sea would drown it), and a commander already in a battle, so the cheat
@@ -1090,7 +1091,7 @@ coe5.wrap("MAP_SCREEN_WAIT", function(next, block, mode)
     return 0
   end
   local x, y = coe5.get("mapPointerX"), coe5.get("mapPointerY")
-  if buttons ~= BUTTON_LEFT or id ~= 0 or x < 0 or y < 0 then return id end   -- the map's own lines keep their clicks
+  if buttons ~= BUTTON_LEFT or id ~= 0 or x < 0 or y < 0 then return id end   -- the map's lines keep their clicks
   coe5.set("mouseButtons", 0)
   swallowing = true
   if placing then place(x, y) elseif restoring then restore(x, y) elseif teleporting then teleport(x, y) else runEventAt(x, y) end
@@ -1183,13 +1184,6 @@ end
 
 -- Before each map frame and each ritual, Ceremonies or library screen pass: gives the player's units their action points back
 -- once a watched commander has spent some.
--- @internal Every charge the game makes for an action, the commander's alone or his whole army's, lands on the
--- commander's own unit (RVA_COMMANDER_ADD_AP_USED and its Mac copies), so the commanders' units tell whether anything was
--- spent. The ritual, Ceremonies and library screens act for the selected commander only (RVA_RITUALS_OR_CEREMONIES,
--- RVA_MAP_SCREEN's library click 0x29); the map
--- also watches every commander of the player's, for the repeat-ritual button (RVA_PERFORM_REPEAT_RITUALS charges each
--- caster). A watched unit the refill leaves spent (a battle waits on its square) counts as fought from then on, so it
--- never sets the refill off again.
 local function refillAfterAction(screen, everyCommander)
   local player = coe5.get("activePlayer")
   if not unlimitedFor(player) then return end
@@ -1228,11 +1222,6 @@ coe5.wrap("CEREMONY_SCREEN_WAIT", function(next, block, mode)
   return next(block, mode)
 end)
 -- The library screen reads its square's library level at the top of each pass, before its click.
--- @internal RVA_LIBRARY_SCREEN: Windows' call at 0x2dda04, Mac's copy at RVA_LIBRARY_SCREEN_COPY_CALL, each after the loop's
--- head; History of Elysium (1 AP) and Ritual of Mastery (3 AP) keep the screen open, and History and Study refuse on
--- RVA_COMMANDER_MAY_ACT's AP test. The level's other readers (RVA_COMMANDER_PANEL every map frame, the AI, a player's
--- total) cost the early return or one selected commander's reads; the panel's read can refill before MAP_SCREEN_WAIT, so
--- the log names the site, not the screen.
 coe5.wrap("SQUARE_LIBRARY_LEVEL", function(next, player, x, y)
   refillAfterAction("library_level", false)
   return next(player, x, y)
@@ -1252,7 +1241,6 @@ local spendObserved = coe5.observe("SPEND_ALL_AP_AT", nil, function(_, player, x
 end)
 
 -- After each step: the stepping player's units on the target square move again.
--- @internal A route walk takes all its steps before the map's next frame, so the frame's refill can't carry it.
 local stepObserved = coe5.observe("MOVE_STEP_AFTER", nil, function()
   local player = coe5.get("activePlayer")
   if not unlimitedFor(player) then return end
