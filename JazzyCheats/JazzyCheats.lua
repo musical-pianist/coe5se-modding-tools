@@ -1,7 +1,8 @@
 -- Jazzy Cheats: five lines in the Game Menu's "Cheats" section, for the player whose turn
 -- it is. "Resources" opens a screen that gives 10 or 100 of one resource per click, or 5000 of
 -- each with one line. "Units" lists the units of the player's class with their pictures; a click
--- on one closes the menu, and the next left click on a map square places 1 or 10 of it there.
+-- on one closes the menu, and every left click on a map square places 1 or 10 of it there, until
+-- a right click or Esc.
 -- "Reveal Map" puts every plane in view until the player's next turn. "Unlimited actions" makes
 -- everything the player's commanders and armies do (moves, rituals, ceremonies, items, sites, orders) cost no
 -- action points until the turn ends, battles and ambushes aside. "Events", last, lists the
@@ -198,7 +199,10 @@ local swallowing = false     -- a click the mod used: its button reads 0 until l
 -- a ritual that doesn't summon. Rituals change only when the game reads the mods again, at a new
 -- game or a load, and GAME_START follows both.
 local ritualSummonsCache = {}
-coe5.observe("GAME_START", function() ritualSummonsCache = {} end)
+coe5.observe("GAME_START", function()
+  ritualSummonsCache = {}
+  stopPicking("game_start")   -- a pick left on when the last game ended
+end)
 
 -- The monsters a summoning string names, as the game reads it (popstr): parts joined by "&", each
 -- "c*Name" (a commander), a count or dice and "*Name" ("1d3+1*Hellhound"), a cap letter and
@@ -856,6 +860,7 @@ local function refusedScreen(title, header, text)
 end
 
 -- Places unitAmount of the picked unit on (x, y), each a variant as the recruit screen picks it.
+-- The unit stays picked, so the next click places it again.
 local function place(x, y)
   local p = placing
   local reason, text = placeProblem(p.player, x, y)
@@ -876,7 +881,6 @@ local function place(x, y)
     return
   end
   coe5.log(string.format("unit_spawned slot=%d monster=%d x=%d y=%d count=%d", p.player, p.monster, x, y, made))
-  placing = nil
 end
 
 -- ---- The commander's cheat lines ---------------------------------------------------------------
@@ -1057,8 +1061,9 @@ end
 
 -- Each map frame while a unit or squareevent is picked or Restore movement or Teleport waits for a square: the first
 -- frame of a left click on a square places the unit, runs the event, restores movement or teleports there; Esc, a right click, the Game
--- Menu, or another player's turn stops. A click the mod uses never reaches the map (it would move
--- the selected commander): mouseButtons reads 0 until the button is let go.
+-- Menu, or another player's turn stops. A unit stays picked after a placement; the others end with
+-- their click. A click the mod uses never reaches the map (it would move the selected commander):
+-- mouseButtons reads 0 until the button is let go.
 coe5.wrap("MAP_SCREEN_WAIT", function(next, block, mode)
   local picking = placing or restoring or teleporting or eventPicking
   if not picking and not swallowing then return next(block, mode) end
@@ -1067,6 +1072,7 @@ coe5.wrap("MAP_SCREEN_WAIT", function(next, block, mode)
   local buttons = coe5.get("mouseButtons")
   local pressed = buttons ~= 0 and lastButtons == 0
   lastButtons = buttons
+  if id ~= 0 then lastButtons = BUTTON_LEFT end   -- it may open a screen, whose closing click may still be held when the map is back
   if swallowing then
     if buttons ~= 0 then coe5.set("mouseButtons", 0) else swallowing = false end
   end
