@@ -43,6 +43,15 @@ const BLOCK = {
 	newsetting: "In a settings block (CoE5SE)", newsettingpage: "In a settings block (CoE5SE)",
 	newsettingheader: "In a settings block (CoE5SE)",
 };
+// CoE5SE's block openers with no meanings of their own to pick. Each ends the game's block before it, so the
+// words after it are no monster's or item's.
+const COE5SE_OPENERS = new Set(["newaffliction", "newblesspool", "selectblesspool", "newplane", "newfaction", "terrainart", "terrainlooks",
+	"battlemap", "battlescatter", "newspellpath", "language"]);
+// CoE5SE's blocks that leave the block around them open, each with its one line word: a monster's name list, a
+// terrain's sprite pack. Its end, or any other word, ends it alone.
+const INNER_BLOCKS = { newnametype: "addname", newspritepack: "spr" };
+// A CoE5SE block's last line, which every block takes and none needs. The game has no such word.
+const END_WORD = "end";
 const PATH_FIRST_WORDS = new Set(["spellweapon", "spellweaponbonus", "spellweapon50", "spellweapon50s",
 	"spellweaponsingle", "pathboost", "newspell1", "newspell2", "newspell3"]);
 
@@ -89,17 +98,28 @@ function isC5m(fileName) {
 	return fileName.toLowerCase().endsWith(".c5m");
 }
 
-// The state at each line: inside an event or not, and the open block's manual page.
+// The state at each line: inside an event or not, and the open block's manual page. A CoE5SE block closes at
+// end, as at the next block's opener.
 function lineStates(doc) {
 	const states = [], c5m = isC5m(doc.fileName);
-	let event = false, block = "";
+	let event = false, block = "", inner = "";
 	for (let i = 0; i < doc.lineCount; i++) {
 		states.push({ event, block });
 		const s = splitLine(doc.lineAt(i).text, c5m);
 		if (!s) continue;
 		if (s.word === "playerevent" || s.word === "squareevent") event = true;
 		else if (s.word === "endevent") event = false;
-		else if (!event && BLOCK[s.word]) block = BLOCK[s.word];
+		else if (event) continue;
+		else if (EDITION.coe5se && s.word === END_WORD) {
+			// The innermost CoE5SE block closes; a game block has no end word and stays as it is.
+			if (inner) inner = "";
+			else if (block.endsWith("(CoE5SE)")) block = "";
+		} else {
+			if (inner && s.word !== inner) inner = "";
+			if (EDITION.coe5se && INNER_BLOCKS[s.word]) inner = INNER_BLOCKS[s.word];
+			else if (BLOCK[s.word]) block = BLOCK[s.word];
+			else if (EDITION.coe5se && COE5SE_OPENERS.has(s.word)) block = "";
+		}
 	}
 	return states;
 }
@@ -347,6 +367,11 @@ function argumentLines(md, form, word, values) {
 }
 
 function docMarkdown(word, entry, block, values) {
+	if (entry.legacyOf) {   // a command's old name: what it is now, then the new name's hover
+		const now = docMarkdown(entry.legacyOf, WORDS[entry.legacyOf], block, values);
+		now.value = `${entry.doc}\n\n${now.value}`;
+		return now;
+	}
 	const md = new vscode.MarkdownString();
 	const docs = (entry.docs || []).slice();
 	docs.sort((a, b) => (b.context === block) - (a.context === block));
@@ -397,7 +422,7 @@ function closestWords(word, state, count) {
 	const sign = state.event && (word[0] === "+" || word[0] === "-") ? word[0] : "";
 	const bare = sign ? word.slice(1) : word;
 	return Object.entries(WORDS)
-		.filter(([w, e]) => wordFits(sign + w.replace(/^\+/, ""), e, state))
+		.filter(([w, e]) => !e.legacyOf && wordFits(sign + w.replace(/^\+/, ""), e, state))
 		.map(([w]) => w.replace(/^\+/, ""))
 		.map((w) => ({ w: sign + w, d: distance(bare.toLowerCase(), w.toLowerCase()) }))
 		.filter((x) => x.d <= Math.max(2, Math.floor(bare.length / 3)))
@@ -438,6 +463,12 @@ function check(doc) {
 			continue;
 		}
 		if (!EDITION.coe5se) continue;   // the rest are CoE5SE's rules
+		if (entry.legacyOf) {   // struck through, and no problem: the old name works
+			const d = new vscode.Diagnostic(range, entry.doc, vscode.DiagnosticSeverity.Hint);
+			d.code = "legacy-name";
+			d.tags = [vscode.DiagnosticTag.Deprecated];
+			found.push(d);
+		}
 		if (sidecar && entry.modFileOnly)
 			found.push(new vscode.Diagnostic(range, `${s.word} works only in the .c5m: CoE5SE never reads a .c5se for it.`, vscode.DiagnosticSeverity.Warning));
 		if (s.word === "include" && sidecar && !isModSidecar(doc.fileName))
@@ -541,6 +572,7 @@ function activate(context) {
 			const prefixed = c5m && PREFIX.test(line);
 			const items = [];
 			for (const [w, e] of Object.entries(WORDS)) {
+				if (e.legacyOf) continue;
 				const words = [];
 				if (e.kinds.includes("coe5se-trigger")) words.push(w, "-" + w.slice(1));
 				else {
@@ -579,15 +611,17 @@ function activate(context) {
 				}
 				return new vscode.Hover(md);
 			}
-			const entry = wordEntry(s.word);
+			let entry = wordEntry(s.word);
 			if (pos.character > s.start + s.word.length) {   // a number after the word: what it means, by the word's form
 				const v = valueAt(s, pos.character);
 				if (!v || !entry) return null;
+				const word = entry.legacyOf || s.word;
+				entry = entry.legacyOf ? WORDS[word] : entry;
 				if (s.word === "noexplode") {   // a part number read back from the addstring above, or start or end
 					const text = noexplodeValue(doc, pos.line, entry, v.text);
 					return text ? new vscode.Hover(new vscode.MarkdownString(text)) : null;
 				}
-				const bare = s.word.replace(/^[+-]/, ""), form = lineForm(entry, s.word, lineValues(s.rest));
+				const bare = word.replace(/^[+-]/, ""), form = lineForm(entry, word, lineValues(s.rest));
 				const arg = form.signature ? parseSignature(form.signature, bare)[v.index] : null;
 				const m = arg && argumentMeaning(form, bare, arg.name, v.index, v.text);
 				return m ? new vscode.Hover(new vscode.MarkdownString(`\`${titleCase(arg.name)}\` **${v.text}**: ${m.text}${m.table ? `  \n*${m.table.title}*` : ""}`)) : null;
@@ -635,4 +669,4 @@ function activate(context) {
 
 function deactivate() {}
 
-module.exports = { activate, deactivate };
+module.exports = { activate, deactivate, lineStates };   // lineStates for scripts/test_vscode_extension.js

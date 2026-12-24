@@ -134,13 +134,13 @@
  },
  "addbless": {
   "args": {
-   "amount": "How much to add each time the player gains this effect (1 or more).",
+   "amount": "Amount added per gain (1 or more).",
    "cap": "Maximum total this entry can raise the effect to (1 or more).",
-   "chance": "Relative weight from 1 to 1000.",
-   "effect": "An entry from the bless effects table, copied verbatim (either its command name or its quoted label)."
+   "chance": "Relative weight (1 to 1000) against other entries in the same pool.",
+   "effect": "Exact name or quoted label from the bless effects table."
   },
   "declaredIn": "Blessing pool only",
-  "doc": "Adds a bless effect to the pool with relative weight 1 to 1000. Omit amount and cap for on/off traits.",
+  "doc": "Adds a bless effect to the pool with relative weight 1 to 1000. Omit amount and cap for binary traits.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#addbless",
   "group": "CoE5SE",
   "kinds": [
@@ -164,6 +164,20 @@
   ],
   "origin": "vanilla",
   "signature": "addcomrec \"monster name\" <chance> <gold> <gold die> <iron>"
+ },
+ "addcorpsetype": {
+  "args": {
+   "Uruk-hai": "Declared custom corpse type or group in double quotes."
+  },
+  "declaredIn": "Corpse type only",
+  "doc": "Under newcorpsetype or selectcorpsetype: appends a declared custom corpse type or group to the group.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#addcorpsetype",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "addcorpsetype \"Uruk-hai\""
  },
  "addeventvar": {
   "docs": [
@@ -200,7 +214,7 @@
  },
  "addname": {
   "declaredIn": "Name list only",
-  "doc": "Adds a name to the list above.",
+  "doc": "Adds a name to the open commander nametype.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/commander-names/#addname",
   "group": "CoE5SE",
   "kinds": [
@@ -284,6 +298,15 @@
     "origin": "vanilla",
     "signature": "addstring \"string\"",
     "url": "https://www.illwinter.com/coe5/coe5modding.pdf#page=33"
+   },
+   {
+    "args": {
+     "monsters": "Summoning string in double quotes."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "Adds another random summoning option to the preceding newunits.",
+    "origin": "coe5se",
+    "signature": "addstring \"<monsters>\""
    }
   ],
   "group": "Ritual modding: start, basic, clear and copy",
@@ -1027,6 +1050,15 @@
     "doc": "changes the terrain of the current location",
     "origin": "vanilla",
     "signature": "alterterrain <terrain nbr>"
+   },
+   {
+    "args": {
+     "terrain nbr": "One or more terrain numbers."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "Changes the square to one random terrain number from the line. Repeat a number to weight it higher.",
+    "origin": "coe5se",
+    "signature": "alterterrain <terrain nbr> [<terrain nbr>]"
    }
   ],
   "group": "Event actions",
@@ -1176,6 +1208,12 @@
     "doc": "Armor value: 0 normal troops, 1 medium, 2 heavy, 3 Knights, 4 or more dragons.",
     "origin": "vanilla",
     "signature": "armor <nbr>"
+   },
+   {
+    "context": "With CoE5SE",
+    "doc": "In an affliction block: changes the unit's Armor while held (-1000 to 1000).",
+    "origin": "coe5se",
+    "signature": "armor"
    }
   ],
   "group": "Monster modding: start, basic, copy and clear, weapons",
@@ -1516,9 +1554,19 @@
   "origin": "vanilla",
   "signature": "battleslow2"
  },
+ "beamlines": {
+  "declaredIn": "Weapon only",
+  "doc": "Draws one narrow trail per lane on a weapon with beamwidth 2 or higher. clearwspec removes it.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#beamlines",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "beamlines"
+ },
  "beamwidth": {
   "args": {
-   "lines": "Draws one narrow trail per lane instead of a single wide trail (optional).",
    "width": "Beam width in squares, 1 to 15."
   },
   "declaredIn": "Weapon only",
@@ -1529,7 +1577,7 @@
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "beamwidth <width> [lines], the width 1 to 15"
+  "signature": "beamwidth <width>, the width 1 to 15"
  },
  "benrestrict": {
   "docs": [
@@ -1623,6 +1671,20 @@
   ],
   "origin": "vanilla",
   "signature": "berserker"
+ },
+ "blessname": {
+  "args": {
+   "name": "Display name in double quotes (defaults to the declared name)."
+  },
+  "declaredIn": "Blessing pool only",
+  "doc": "Sets the pool's display name (icon, window, and gain messages for vanilla or holy \"<pool>\" pools; section header for shared pools).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#blessname",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "blessname \"<name>\""
  },
  "blue": {
   "docs": [
@@ -1742,7 +1804,7 @@
    },
    {
     "context": "In a newspell block (CoE5SE)",
-    "doc": "Inside a newspell block: the caster has Burn Forest while it knows the spell.",
+    "doc": "Inside a newspell or selectspell block: the caster has Burn Forest while it knows the spell.",
     "origin": "coe5se",
     "signature": "burnforest"
    }
@@ -1753,6 +1815,17 @@
   ],
   "origin": "vanilla",
   "signature": "burnforest <nbr>"
+ },
+ "bypassnoheal": {
+  "declaredIn": "Spell, Monster, Magic item",
+  "doc": "Follows heal<trait>army or healarmy: also heals noheal units (such as Longdead).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/army-healing/#bypassnoheal",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "bypassnoheal"
  },
  "castcount": {
   "docs": [
@@ -1899,7 +1972,7 @@
  },
  "chain": {
   "declaredIn": "Weapon only",
-  "doc": "If the weapon wounds its target, the closest other enemy within the weapon's range of it is also hit, once.",
+  "doc": "Chains the weapon once per wound to the closest living enemy within range of the wounded unit.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chain",
   "group": "CoE5SE",
   "kinds": [
@@ -1910,7 +1983,7 @@
  },
  "chainall": {
   "declaredIn": "Weapon only",
-  "doc": "chain carries on to the closest unit of either side, never the attacker.",
+  "doc": "Lets chain jump to the closest unit on either side, never the attacker.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainall",
   "group": "CoE5SE",
   "kinds": [
@@ -1924,7 +1997,7 @@
    "percent": "Chance from 1 to 100."
   },
   "declaredIn": "Weapon only",
-  "doc": "The chance for chain to carry on, 1 to 100, rolled each time the weapon wounds a unit. Without it, chain always carries on.",
+  "doc": "Sets the percent chance (1 to 100) for chain to trigger on each wound. Defaults to 100%.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainchance",
   "group": "CoE5SE",
   "kinds": [
@@ -1935,7 +2008,7 @@
  },
  "chainfriend": {
   "declaredIn": "Weapon only",
-  "doc": "chain carries on to the attacker's side only, never the attacker.",
+  "doc": "Restricts chain to the closest unit on the attacker's side, never the attacker.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainfriend",
   "group": "CoE5SE",
   "kinds": [
@@ -1945,25 +2018,21 @@
   "signature": "chainfriend"
  },
  "chainfrom": {
-  "args": {
-   "trait": "A monster trait, movement or ability command, small, combatcaster, fullhp, or tag \"<name>\"."
-  },
-  "declaredIn": "Weapon only",
-  "doc": "chain carries on only from wounded units with this trait. fullhp: at full Hit Points before the hit. Repeat it for more.",
-  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainfrom",
+  "doc": "Legacy name of chainreq.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
   ],
+  "legacyOf": "chainreq",
   "origin": "coe5se",
-  "signature": "chainfrom <trait>"
+  "signature": "chainfrom"
  },
  "chainrange": {
   "args": {
-   "squares": "Range in squares, from 1 to 999."
+   "squares": "Reach in squares, from 1 to 999."
   },
   "declaredIn": "Weapon only",
-  "doc": "How far from the wounded unit chain can reach, 1 to 999 squares. Without it, the weapon's range.",
+  "doc": "Sets how far from the wounded unit chain can reach, replacing the weapon's range (1 to 999 squares).",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainrange",
   "group": "CoE5SE",
   "kinds": [
@@ -1971,6 +2040,20 @@
   ],
   "origin": "coe5se",
   "signature": "chainrange <squares>, 1 to 999"
+ },
+ "chainreq": {
+  "args": {
+   "trait": "A monster trait, movement or ability command, small, combatcaster, fullhp (at full Hit Points before the hit), or tag \"<name>\"."
+  },
+  "declaredIn": "Weapon only",
+  "doc": "Restricts chain to trigger only from wounded units with this trait before the hit. Repeat for multiple traits.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#chainfrom",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "chainreq <trait>"
  },
  "chance": {
   "docs": [
@@ -2319,9 +2402,20 @@
   "origin": "vanilla",
   "signature": "classwoodencit <0-1>"
  },
+ "clearaffliction": {
+  "declaredIn": "Affliction only",
+  "doc": "Strips battleaff, stat changes, growtime, and timed outcomes from the open affliction. Keeps name, descr, and icon.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/afflictions/#clearaffliction",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "clearaffliction"
+ },
  "clearblesspool": {
   "declaredIn": "Blessing pool only",
-  "doc": "Removes all entries from the blessing pool.",
+  "doc": "Removes all entries from the open pool, including vanilla entries in \"Blessed\" or \"Dark Blessing\" and earlier mods' entries.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#clearblesspool",
   "group": "CoE5SE",
   "kinds": [
@@ -2341,6 +2435,17 @@
   "origin": "coe5se",
   "signature": "clearclasshero"
  },
+ "clearcorpsetype": {
+  "declaredIn": "Corpse type only",
+  "doc": "Under selectcorpsetype: empties the corpse group across all mods.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#clearcorpsetype",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "clearcorpsetype"
+ },
  "cleareventvar": {
   "docs": [
    {
@@ -2357,6 +2462,17 @@
   ],
   "origin": "vanilla",
   "signature": "cleareventvar <var>"
+ },
+ "clearfaction": {
+  "declaredIn": "Faction only",
+  "doc": "Resets the open faction to Independents behavior, keeping only its names and color.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#clearfaction",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "clearfaction"
  },
  "clearfort": {
   "docs": [
@@ -2395,6 +2511,17 @@
   ],
   "origin": "vanilla",
   "signature": "clearmove"
+ },
+ "clearnametype": {
+  "declaredIn": "Name list only",
+  "doc": "Clears all names from the open commander nametype across all mods.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/commander-names/#clearnametype",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "clearnametype"
  },
  "clearrec": {
   "docs": [
@@ -2445,7 +2572,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "After newitem or selectitem: removes everything special the item gives: every ability (armor, hp and other bonuses included), combatsum, combatspell, and its holder's afflictions and special benefits. The name, sprite, type and rarity stay.",
+    "doc": "On an item: clears abilities, flags, combatspell/combatsum, afflictions, benefits, tags, healarmy, indestructible, and newspell/spellweapon paths. Keeps name, sprite, type, rarity, moves, itemwep.",
     "origin": "coe5se",
     "signature": "clearspec"
    }
@@ -2456,6 +2583,17 @@
   ],
   "origin": "vanilla",
   "signature": "clearspec"
+ },
+ "clearspell": {
+  "declaredIn": "Spell only",
+  "doc": "In a spell block: strips all spell modifiers and army healing lines. Keeps path, level, and weapon.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spells/#clearspell",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "clearspell"
  },
  "clearsquarespec": {
   "docs": [
@@ -2506,6 +2644,17 @@
   "origin": "vanilla",
   "signature": "clearstartunits"
  },
+ "clearvfx": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: resets all property lines after copyvfx, or restores vanilla under selectvfx.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#clearvfx",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "clearvfx"
+ },
  "clearweapons": {
   "docs": [
    {
@@ -2516,7 +2665,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "After newitem or selectitem: removes the item's itemwep weapon.",
+    "doc": "After newitem or selectitem: removes the item's itemwep weapon only; combatspell and combatsum go with clearspec.",
     "origin": "coe5se",
     "signature": "clearweapons"
    }
@@ -2729,7 +2878,7 @@
  },
  "combatcaster": {
   "declaredIn": "Monster, Magic item",
-  "doc": "Gives the Combat Caster trait. combatcaster 0 takes it off.",
+  "doc": "Grants the Combat Caster trait. Use combatcaster 0 to remove.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#combatcaster",
   "group": "CoE5SE",
   "kinds": [
@@ -2829,6 +2978,20 @@
   "origin": "coe5se",
   "signature": "consumableitem"
  },
+ "copyblesspool": {
+  "args": {
+   "pool": "Declared custom pool, \"Blessed\", or \"Dark Blessing\", in double quotes (case-insensitive)."
+  },
+  "declaredIn": "Blessing pool only",
+  "doc": "In a blessing pool block: replaces this pool's entries with another pool's entries (put it before addbless). Does not copy blessname, icon, or descr.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#copyblesspool",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "copyblesspool \"<pool>\""
+ },
  "copyritual": {
   "docs": [
    {
@@ -2906,12 +3069,24 @@
   "origin": "vanilla",
   "signature": "copyvar <var1> <var2>"
  },
- "corpsekind": {
-  "doc": "A CoE5SE command.",
+ "copyvfx": {
+  "declaredIn": "Visual effect only",
+  "doc": "Required first line inside newvfx: copies a vanilla (1-239 or name) or custom visual effect as the base.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#copyvfx",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
   ],
+  "origin": "coe5se",
+  "signature": "copyvfx"
+ },
+ "corpsekind": {
+  "doc": "Legacy name of corpsetype.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "legacyOf": "corpsetype",
   "origin": "coe5se",
   "signature": "corpsekind"
  },
@@ -3227,9 +3402,9 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "After newaffliction: the affliction's description, read by clicking it on the unit stats screen.",
+    "doc": "In an affliction or blessing pool block: sets the description shown when clicking it on the unit stats screen.",
     "origin": "coe5se",
-    "signature": "descr"
+    "signature": "descr \"<text>\""
    }
   ],
   "group": "Monster modding: start, basic, copy and clear, weapons",
@@ -3445,6 +3620,17 @@
   "origin": "vanilla",
   "signature": "digest <dmg>"
  },
+ "disableevent": {
+  "declaredIn": "Anywhere",
+  "doc": "Stops one vanilla random world event from starting. Give one event name per line, outside all blocks. Events already under way continue.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/events/#disableevent",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "disableevent"
+ },
  "diseasecloud": {
   "docs": [
    {
@@ -3540,6 +3726,12 @@
     "origin": "vanilla",
     "signature": "dmg <nbr>",
     "url": "https://www.illwinter.com/coe5/coe5modding.pdf#page=4"
+   },
+   {
+    "context": "With CoE5SE",
+    "doc": "With an affliction name: hit deals no damage and gives that affliction (chance 1-100, default 100); a missed roll does nothing.",
+    "origin": "coe5se",
+    "signature": "dmg"
    }
   ],
   "group": "Weapon modding: start, basic, sound and visuals, chained",
@@ -3856,6 +4048,16 @@
   "origin": "vanilla",
   "signature": "elysiumshape <value>"
  },
+ "enchadventurer": {
+  "declaredIn": "Ritual only",
+  "doc": "1 gives a 50% monthly chance to spawn an adventurer (none while 8 are present). 0 off.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchadventurer"
+ },
  "enchantedgate": {
   "docs": [
    {
@@ -3872,7 +4074,88 @@
   "origin": "vanilla",
   "signature": "enchantedgate"
  },
+ "enchbrigand": {
+  "declaredIn": "Ritual only",
+  "doc": "Monthly chance to spawn brigands (0 to 4; 25% per point).",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchbrigand"
+ },
+ "enchenemygold": {
+  "declaredIn": "Ritual only",
+  "doc": "Monthly gold income (-1000 to 1000) while another team holds the square. Needs guildsquareench.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchenemygold"
+ },
+ "enchenemyiron": {
+  "declaredIn": "Ritual only",
+  "doc": "Monthly iron income (-1000 to 1000) while another team holds the square. Needs guildsquareench.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchenemyiron"
+ },
+ "enchenemysummon": {
+  "declaredIn": "Ritual only",
+  "doc": "Monthly percent chance (0 to 100) to summon an addstring line while another team holds the square. Needs guildsquareench.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchenemysummon"
+ },
+ "enchenemytrade": {
+  "declaredIn": "Ritual only",
+  "doc": "Monthly trade income (-1000 to 1000) while another team holds the square. Needs guildsquareench.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchenemytrade"
+ },
+ "enchfort": {
+  "declaredIn": "Ritual only",
+  "doc": "1 adds walls and a gate on a village or oasis, or upgrades a wooden gate to iron elsewhere. 0 off.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchfort"
+ },
+ "enchgold": {
+  "declaredIn": "Ritual only",
+  "doc": "Monthly gold income (-1000 to 1000) from this enchantment while the owner's team holds the square.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchgold"
+ },
+ "enchgoldbonus": {
+  "declaredIn": "Ritual only",
+  "doc": "Adds percent bonus (0 to 100; total caps at 100) to all of the owner's gold income.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchgoldbonus"
+ },
  "enchherereq": {
+  "doc": "Requires the player to hold this named enchantment (or vanilla number) on the square to cast. 0 clears.",
   "docs": [
    {
     "context": "Rituals",
@@ -3888,6 +4171,87 @@
   ],
   "origin": "vanilla",
   "signature": "enchherereq <ench nbr>"
+ },
+ "enchhide": {
+  "declaredIn": "Ritual only",
+  "doc": "Hides the enchantment's name from other players. enchhide 0 turns it off.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#enchhide",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchhide"
+ },
+ "enchiron": {
+  "declaredIn": "Ritual only",
+  "doc": "Monthly iron income (-1000 to 1000) from this enchantment while the owner's team holds the square.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchiron"
+ },
+ "enchironbonus": {
+  "declaredIn": "Ritual only",
+  "doc": "Adds percent bonus (0 to 100; total caps at 100) to all of the owner's iron income.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchironbonus"
+ },
+ "enchitem": {
+  "declaredIn": "Ritual only",
+  "doc": "Adds percent chance (0 to 100) for a magic item for sale on the enchanted square.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchitem"
+ },
+ "enchlibrary": {
+  "declaredIn": "Ritual only",
+  "doc": "Adds library levels (0 to 10) to the enchanted square.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchlibrary"
+ },
+ "enchmerc": {
+  "declaredIn": "Ritual only",
+  "doc": "Monthly chance to spawn mercenaries (0 to 4; 25% per point).",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchmerc"
+ },
+ "enchminebonus": {
+  "declaredIn": "Ritual only",
+  "doc": "Adds percent income modifier (-100 to 100) to the owner's mine squares.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchminebonus"
+ },
+ "enchpirate": {
+  "declaredIn": "Ritual only",
+  "doc": "Pirate Port only: spawns pirates each month (1 normal crew, 2 larger crew, 0 off).",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchpirate"
  },
  "enchreqterr": {
   "docs": [
@@ -3906,13 +4270,66 @@
   "origin": "vanilla",
   "signature": "enchreqterr <terrain nbr>"
  },
- "end": {
-  "doc": "Not described in the manual: a vanilla word of monster modding, beside newmonster and copystats.",
-  "group": "Monster modding: start, basic, copy and clear, weapons",
+ "enchseabonus": {
+  "declaredIn": "Ritual only",
+  "doc": "Adds percent income modifier (-100 to 100) to the owner's sea squares.",
+  "group": "CoE5SE",
   "kinds": [
-   "parser"
+   "coe5se"
   ],
-  "origin": "vanilla"
+  "origin": "coe5se",
+  "signature": "enchseabonus"
+ },
+ "enchsummon": {
+  "declaredIn": "Ritual only",
+  "doc": "Monthly percent chance (0 to 100) to summon one of the ritual's addstring lines while the owner's team holds the square.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchsummon"
+ },
+ "enchtrade": {
+  "declaredIn": "Ritual only",
+  "doc": "Monthly trade income (-1000 to 1000) from this enchantment while the owner's team holds the square.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchtrade"
+ },
+ "enchtradebonus": {
+  "declaredIn": "Ritual only",
+  "doc": "Adds percent bonus (0 to 100; total caps at 100) to all of the owner's trade income.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchtradebonus"
+ },
+ "end": {
+  "doc": "Optional CoE5SE block closer (does nothing outside a block). Keeps files clean and stops later lines from being read in the block. Not vanilla.",
+  "forms": [
+   {
+    "doc": "Optional CoE5SE block closer (does nothing outside a block). Keeps files clean and stops later lines from being read in the block. Not vanilla.",
+    "origin": "coe5se",
+    "signature": "end"
+   },
+   {
+    "doc": "Ends the block. So does any command that isn't one of the block's, and the end of its file.",
+    "origin": "coe5se",
+    "signature": "end"
+   }
+  ],
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "end"
  },
  "endevent": {
   "docs": [
@@ -3994,10 +4411,10 @@
  },
  "excludecorpses": {
   "args": {
-   "Heavy Infantry": "A custom corpse type in double quotes, declared with newcorpsetype."
+   "Heavy Infantry": "A custom corpse type or group in double quotes, declared with newcorpsetype."
   },
   "declaredIn": "Ritual only",
-  "doc": "raisedead, raiseanimals, raisecorpses and their far forms in this ritual will not use corpses of this type, except a raisecorpses naming it.",
+  "doc": "Stops raise commands in this ritual from using this custom type or group, unless raisecorpses or farraisecorpses names it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#excludecorpses",
   "group": "CoE5SE",
   "kinds": [
@@ -4116,8 +4533,6 @@
    "chance": "Chance per turn out of 350 (1 to 350).",
    "group": "Optional sitepop group string for the caravan's units.",
    "month": "Turn the caravan can begin spawning after.",
-   "news": "Optional World News message.",
-   "plane": "Plane to spawn on, by string.",
    "terrain": "Terrain number or group the caravan arrives beside."
   },
   "declaredIn": "Faction only",
@@ -4128,7 +4543,7 @@
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "factioncaravan <month> <chance> \"<plane>\" <terrain> [\"<group>\"] [\"<news>\"] or none"
+  "signature": "factioncaravan <month> <chance> <terrain> [\"<group>\"] or none (with factionplane and optional factionnews below)"
  },
  "factioncolor": {
   "args": {
@@ -4176,7 +4591,6 @@
    "exit": "Terrain numbers for the ruined gateway on Elysium, the restored gateway on Elysium, and its exit terrain on the home plane.",
    "fuel": "Number of factionfuel units required on the ruin square to restore it, 1 to 10000.",
    "gate": "Terrain numbers for the ruined gateway on Elysium, the restored gateway on Elysium, and its exit terrain on the home plane.",
-   "news": "Optional World News message.",
    "ruin": "Terrain numbers for the ruined gateway on Elysium, the restored gateway on Elysium, and its exit terrain on the home plane."
   },
   "declaredIn": "Faction only",
@@ -4187,7 +4601,7 @@
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "factiongateway <fuel> <ruin> <gate> <exit> [\"<news>\"] or none"
+  "signature": "factiongateway <fuel> <ruin> <gate> <exit> or none (optional factionnews below)"
  },
  "factiongather": {
   "args": {
@@ -4275,8 +4689,6 @@
    "chance": "Chance per turn out of 1000 (1 to 1000).",
    "monster": "The monument (or unfinished monument) monster summoned on the square.",
    "month": "Turn the event can start triggering after (for example, 24 starts on turn 25).",
-   "news": "Optional World News message.",
-   "plane": "Plane to search, by string.",
    "terrain": "A terrain number or group."
   },
   "declaredIn": "Faction only",
@@ -4287,7 +4699,7 @@
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "factionmonumentevent <month> <chance> \"<plane>\" <terrain> \"<monster>\" [\"<news>\"] or none"
+  "signature": "factionmonumentevent <month> <chance> <terrain> \"<monster>\" or none (with factionplane and optional factionnews below)"
  },
  "factionmonumentrule": {
   "declaredIn": "Faction only",
@@ -4299,6 +4711,48 @@
   ],
   "origin": "coe5se",
   "signature": "factionmonumentrule on or off"
+ },
+ "factionname": {
+  "args": {
+   "name": "Display name in double quotes (up to 31 characters)."
+  },
+  "declaredIn": "Faction only",
+  "doc": "Sets the faction's display name (up to 31 characters) without changing its internal newfaction name or breaking saves.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionname",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "factionname \"<name>\""
+ },
+ "factionnews": {
+  "args": {
+   "news": "Message text in double quotes (up to 399 characters)."
+  },
+  "declaredIn": "Faction only",
+  "doc": "Follows factionmonumentevent, factioncaravan, or factiongateway to set its World News message (up to 399 characters).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionnews",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "factionnews \"<news>\""
+ },
+ "factionplane": {
+  "args": {
+   "plane": "Vanilla or custom plane name in double quotes (up to 31 characters)."
+  },
+  "declaredIn": "Faction only",
+  "doc": "Follows factionunits, factionpopulateterrain, factionspawnsite monument, factionmonumentevent, or factioncaravan to set its plane.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionplane",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "factionplane \"<plane>\""
  },
  "factionplaneshift": {
   "args": {
@@ -4329,7 +4783,6 @@
  },
  "factionpopulateterrain": {
   "args": {
-   "plane": "A plane by string.",
    "terrain": "A terrain number or group."
   },
   "declaredIn": "Faction only",
@@ -4340,7 +4793,7 @@
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "factionpopulateterrain <terrain> [\"<plane>\"]"
+  "signature": "factionpopulateterrain <terrain> (optional factionplane below)"
  },
  "factionspawn": {
   "args": {
@@ -4368,11 +4821,11 @@
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "factionspawnsite owncitadel, monument [\"<plane>\"] or none"
+  "signature": "factionspawnsite owncitadel, monument or none"
  },
  "factionstatue": {
   "declaredIn": "Faction only",
-  "doc": "Makes the Imperial Statue and the wanderers that seek cities count the faction's squares.",
+  "doc": "Stops wander 20 commanders (like the Wandering Wizard) from targeting this faction's squares, like the Empire's. Does not affect the Imperial Statue.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#factionstatue",
   "group": "CoE5SE",
   "kinds": [
@@ -4397,7 +4850,6 @@
    "chance": "Percent chance (1 to 100) per free square.",
    "count": "Units per square, 1 to 1000 (doubled when Wilder is enabled).",
    "monster": "The monster to place, by string.",
-   "plane": "A plane by string (vanilla name or custom plane).",
    "terrain": "A terrain number or group (-1 or omitted for any terrain)."
   },
   "declaredIn": "Faction only",
@@ -4408,7 +4860,7 @@
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "factionunits \"<monster>\" <count> <chance> [<terrain>] [\"<plane>\"]"
+  "signature": "factionunits \"<monster>\" <count> <chance> [<terrain>] (optional factionplane below)"
  },
  "factionwander": {
   "args": {
@@ -4503,7 +4955,7 @@
  },
  "farraisecorpses": {
   "declaredIn": "Ritual only",
-  "doc": "Like raisecorpses, but at the ritual's target location, as farraisedead. A number after the name sets the max.",
+  "doc": "Like raisecorpses, at the ritual's target square. Optional number after type sets the cap; requires raiseinto on the next line.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#farraisecorpses",
   "group": "CoE5SE",
   "kinds": [
@@ -4875,21 +5327,14 @@
   "signature": "flylook <look>"
  },
  "flylookcolor": {
-  "args": {
-   "blue": "Color channels from 0 to 255.",
-   "green": "Color channels from 0 to 255.",
-   "red": "Color channels from 0 to 255.",
-   "smoke": "Tints only the flight smoke particles, overriding the color set by a plain flylookcolor line (optional)."
-  },
-  "declaredIn": "Weapon only",
-  "doc": "Sets the color of the weapon's flylook, its smoke included; with smoke, of its smoke alone.",
-  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#flylookcolor",
+  "doc": "Legacy name of flyvfxcolor.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
   ],
+  "legacyOf": "flyvfxcolor",
   "origin": "coe5se",
-  "signature": "flylookcolor [smoke] <red> <green> <blue>, each 0 to 255"
+  "signature": "flylookcolor"
  },
  "flymode": {
   "docs": [
@@ -4929,6 +5374,39 @@
   "origin": "vanilla",
   "signature": "flysound <sound>"
  },
+ "flyvfx": {
+  "declaredIn": "Weapon only",
+  "doc": "Sets a weapon's flight visual effect by name or number (1-239), like vanilla flylook.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#flyvfx",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "flyvfx"
+ },
+ "flyvfxcolor": {
+  "declaredIn": "Weapon only",
+  "doc": "Sets the color of the weapon's flylook, its smoke included.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#flylookcolor",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "flyvfxcolor"
+ },
+ "flyvfxsmokecolor": {
+  "declaredIn": "Weapon only",
+  "doc": "Tints only the smoke of a weapon's flight flylook/flyvfx (RGB 0 to 255). Overrides flyvfxcolor.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#flyvfxsmokecolor",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "flyvfxsmokecolor"
+ },
  "followstupid": {
   "docs": [
    {
@@ -4961,6 +5439,28 @@
   "origin": "vanilla",
   "signature": "fontfile <font nbr 0-2> \"fontfile.ttf\""
  },
+ "fontlanguage": {
+  "declaredIn": "Anywhere",
+  "doc": "Follows fallbackfont: prioritizes that font whenever this language tag is active.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/languages/#fontlanguage",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "fontlanguage"
+ },
+ "forcesociety": {
+  "declaredIn": "Anywhere",
+  "doc": "Locks new random worlds to this society. Map files are unaffected.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/other-commands/#forcesociety",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "forcesociety"
+ },
  "forest": {
   "docs": [
    {
@@ -4971,7 +5471,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "Gives the unit Forest Move: an army whose units all have it pays 2 action points less for forest squares, to a minimum of 1.",
+    "doc": "Gives the unit Forest Move: 2 fewer action points to enter forest squares (minimum 1) when every unit in the army has it.",
     "origin": "coe5se",
     "signature": "forest"
    }
@@ -5254,7 +5754,7 @@
    {
     "args": {
      "percent": "Percent chance (0 to 100) of gaining an effect.",
-     "pool": "Pool name in double quotes (case-insensitive): \"Blessed\", \"Dark Blessing\", or a custom pool."
+     "pool": "\"Blessed\", \"Dark Blessing\", or a custom pool, in double quotes (case-insensitive)."
     },
     "context": "With numbers after it (CoE5SE)",
     "doc": "Gives a random bless effect from the named pool instead of \"Blessed\", at the given percent chance (0 to 100).",
@@ -5719,6 +6219,15 @@
     "doc": "Will grow into next monster after about value turns",
     "origin": "vanilla",
     "signature": "growtime <value>"
+   },
+   {
+    "args": {
+     "turns": "Approximate turns before the affliction ends (1 or more)."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "In an affliction block: ends the affliction after about this many turns (one sooner or later), then runs its timed actions.",
+    "origin": "coe5se",
+    "signature": "growtime <turns>"
    }
   ],
   "group": "Monster and magic item attributes (the manual lists them under each)",
@@ -5741,6 +6250,17 @@
   ],
   "origin": "coe5se",
   "signature": "growxp <nbr>"
+ },
+ "guildsquareench": {
+  "declaredIn": "Ritual only",
+  "doc": "Places this named square enchantment or vanilla number; persists even when the square changes hands.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#guildsquareench",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "guildsquareench"
  },
  "hadesres": {
   "docs": [
@@ -6088,7 +6608,7 @@
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "healarmy <trait>, or healarmy tag \"<name>\"; bypassnoheal after it"
+  "signature": "healarmy <trait>, or healarmy tag \"<name>\" (put bypassnoheal on the next line)"
  },
  "healhumanarmy": {
   "declaredIn": "Spell only",
@@ -6233,9 +6753,19 @@
    },
    {
     "context": "With 0 after it (CoE5SE)",
-    "doc": "Takes this one trait off the monster or item. Without CoE5SE, vanilla reads it as holy.",
+    "doc": "Gives a monster or item a custom blessing pool (0 removes). Separates that pool so only those units and item holders receive it.",
     "origin": "coe5se",
     "signature": "holy 0"
+   },
+   {
+    "args": {
+     "0": "Optional.",
+     "blessingpoolname": "Declared custom pool or \"Blessed\", in double quotes (case-insensitive)."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "Assigns a custom blessing pool to the active monster or magic item (after newmonster, selectmonster, newitem, or selectitem).",
+    "origin": "coe5se",
+    "signature": "holy \"<blessingpoolname>\" [0]"
    }
   ],
   "group": "Monster and magic item attributes (the manual lists them under each)",
@@ -6294,6 +6824,15 @@
     "doc": "Other Planar Immortality. Will return to this plane if slain outside it and be indep controlled again.",
     "origin": "vanilla",
     "signature": "homeplane <plane nbr>"
+   },
+   {
+    "args": {
+     "plane": "A vanilla or modded plane by string, in double quotes."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "Reforms the slain monster or item holder on the quoted vanilla or modded plane as an independent; battle deaths leave the item behind.",
+    "origin": "coe5se",
+    "signature": "homeplane \"<plane>\""
    }
   ],
   "group": "Monster and magic item attributes (the manual lists them under each)",
@@ -6379,6 +6918,12 @@
     "doc": "Maximum hit points: 6 a human soldier, 25 an ogre, 56 a troll, over 100 for giants and dragons.",
     "origin": "vanilla",
     "signature": "hp <nbr>"
+   },
+   {
+    "context": "With CoE5SE",
+    "doc": "In an affliction block: changes maximum Hit Points while held (-1000 to 1000), never below 1.",
+    "origin": "coe5se",
+    "signature": "hp"
    }
   ],
   "group": "Monster modding: start, basic, copy and clear, weapons",
@@ -6518,10 +7063,10 @@
    },
    {
     "args": {
-     "nbr or ./file": "A vanilla icon number from res.trs (for example, 32 for a gold star on a red disc, or 211 for Magic Shield)."
+     "nbr or ./file": "A vanilla icon number from res.trs, 0 to 667 (for example, 32 for a gold star on a red disc, or 211 for Magic Shield)."
     },
     "context": "With numbers after it (CoE5SE)",
-    "doc": "In a newaffliction block: the affliction's icon on the unit stats screen; left out, the Diseased icon.",
+    "doc": "In an affliction or blessing pool block: sets the icon (0-667 or 32x32 image). Defaults to Diseased or Blessed.",
     "origin": "coe5se",
     "signature": "icon <nbr> | \"./<file>\""
    }
@@ -6655,6 +7200,17 @@
   ],
   "origin": "vanilla",
   "signature": "incorporate <dmg>"
+ },
+ "incsquareench": {
+  "declaredIn": "Ritual only",
+  "doc": "Places the enchantment if absent; extra levels only affect vanilla traps, not a named enchantment's monthly effects.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#incsquareench",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "incsquareench"
  },
  "indepitem": {
   "docs": [
@@ -6939,6 +7495,31 @@
   "origin": "vanilla",
   "signature": "irongate"
  },
+ "itemgroup": {
+  "declaredIn": "Magic item only",
+  "doc": "Adds the magic item to an item group by name (fire, water, air, earth, books) or number (0-31). 0 clears all groups.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/magic-items/#itemgroup",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "itemgroup",
+  "tables": [
+   "ritual-effects.md#item-groups"
+  ]
+ },
+ "itemgrouponly": {
+  "declaredIn": "Ritual only",
+  "doc": "After randartifact: excludes ungrouped items. With plain randartifact, any grouped item can roll.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#itemgrouponly",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "itemgrouponly"
+ },
  "itemslots": {
   "args": {
    "count": "Number of slots of that type.",
@@ -6975,7 +7556,7 @@
  },
  "jungle": {
   "declaredIn": "Monster, Magic item",
-  "doc": "Gives the unit Jungle Move: an army whose units all have it pays 2 action points less for jungle squares, to a minimum of 1.",
+  "doc": "Gives the unit Jungle Move: 2 fewer action points to enter jungle squares (minimum 1) when every unit in the army has it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#jungle",
   "group": "CoE5SE",
   "kinds": [
@@ -7015,6 +7596,20 @@
   ],
   "origin": "vanilla",
   "signature": "jungle2"
+ },
+ "keepspellpaths": {
+  "args": {
+   "0": "Optional."
+  },
+  "declaredIn": "Monster only",
+  "doc": "On a monster: units transforming into this monster keep their innate and taught magic paths. 0 removes.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spell-paths/#keepspellpaths",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "keepspellpaths [0]"
  },
  "keepweapons": {
   "declaredIn": "Monster only",
@@ -7089,6 +7684,12 @@
     "doc": "Deals this damage to the target unit; 9999 or more ignores every ability, immortality included.",
     "origin": "vanilla",
     "signature": "killunit <dmg>"
+   },
+   {
+    "context": "With CoE5SE",
+    "doc": "In an affliction block with growtime: deals this damage when the affliction ends. 9999 or more ignores all abilities, including immortality.",
+    "origin": "coe5se",
+    "signature": "killunit <dmg>"
    }
   ],
   "group": "Event actions",
@@ -7159,7 +7760,7 @@
  },
  "language": {
   "declaredIn": "Anywhere",
-  "doc": "Starts the lines for one language: they apply while a player has that language picked in Mod Settings.",
+  "doc": "Starts a language block applied while selected in Mod Settings. Optional end closes the block so lines after it apply to every language.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/languages/#language",
   "group": "CoE5SE",
   "kinds": [
@@ -7167,6 +7768,17 @@
   ],
   "origin": "coe5se",
   "signature": "language"
+ },
+ "languagename": {
+  "declaredIn": "Language only",
+  "doc": "Inside a language block: sets the language's display name in Mod Settings (up to 48 bytes).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/languages/#languagename",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "languagename"
  },
  "large": {
   "docs": [
@@ -7237,7 +7849,7 @@
      "level": "The spell's level, 1 to 3."
     },
     "context": "In a newspell block (CoE5SE)",
-    "doc": "Inside a newspell block: sets the spell's level, 1 to 3.",
+    "doc": "Inside a newspell or selectspell block: sets the spell's level, 1 to 3.",
     "origin": "coe5se",
     "signature": "level <level>"
    }
@@ -7656,21 +8268,14 @@
   ]
  },
  "lookcolor": {
-  "args": {
-   "blue": "Color channels from 0 to 255, like playercolor.",
-   "green": "Color channels from 0 to 255, like playercolor.",
-   "red": "Color channels from 0 to 255, like playercolor.",
-   "smoke": "Tints only the smoke particles, overriding the color set by a plain lookcolor line (optional)."
-  },
-  "declaredIn": "Weapon only",
-  "doc": "Sets the color of the weapon's look, its smoke included; with smoke, of its smoke alone.",
-  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#lookcolor",
+  "doc": "Legacy name of vfxcolor.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
   ],
+  "legacyOf": "vfxcolor",
   "origin": "coe5se",
-  "signature": "lookcolor [smoke] <red> <green> <blue>, each 0 to 255"
+  "signature": "lookcolor"
  },
  "lookslike": {
   "docs": [
@@ -7817,7 +8422,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "After newitem or selectitem: the holder has this affliction while it holds the item. Bitmask values as for the event command makeaff.",
+    "doc": "On a magic item: applies a vanilla bitmask while held, or rolls a custom affliction by name each turn (stays when unequipped).",
     "origin": "coe5se",
     "signature": "makeaff <aff>"
    }
@@ -8033,6 +8638,34 @@
   ],
   "origin": "vanilla",
   "signature": "mastery <nbr>"
+ },
+ "matchmod": {
+  "args": {
+   "mod": "Target mod's .c5m filename without .c5m, in double quotes (case-insensitive)."
+  },
+  "declaredIn": "Visual effect, Sprite pack, Setting",
+  "doc": "Follows selectvfx, selectspritepack, selectsetting, or selectsettingpage to specify which mod's record to open when names collide.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-loading/#matchmod",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "matchmod \"<mod>\""
+ },
+ "matchspellpath": {
+  "args": {
+   "path": "Magic path name in double quotes."
+  },
+  "declaredIn": "Spell only",
+  "doc": "Follows selectspell to filter the selection to a specific magic path.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spells/#matchspellpath",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "matchspellpath \"<path>\""
  },
  "maxcast": {
   "docs": [
@@ -8267,6 +8900,16 @@
     "doc": "Sends a text message to a player.",
     "origin": "vanilla",
     "signature": "message <to player> \"text\""
+   },
+   {
+    "args": {
+     "player": "Same player numbers as newunits, plus -1 for everyone.",
+     "text": "Message text in double quotes."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "In an affliction block with growtime: sends a message titled with the affliction's name (-1 everyone, -2 giver, -3 square owner, -4 unit owner).",
+    "origin": "coe5se",
+    "signature": "message <player> \"<text>\""
    }
   ],
   "group": "Event actions",
@@ -8462,7 +9105,7 @@
  },
  "minrange": {
   "declaredIn": "Weapon only",
-  "doc": "Sets the minimum range of the weapon. It never targets a unit closer than this.",
+  "doc": "Sets the weapon's minimum range in squares; it never aims closer than this. 0 or 1 removes it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#minrange",
   "group": "CoE5SE",
   "kinds": [
@@ -8817,6 +9460,12 @@
     "origin": "vanilla",
     "signature": "morale",
     "url": "https://www.illwinter.com/coe5/coe5modding.pdf#page=4"
+   },
+   {
+    "context": "With CoE5SE",
+    "doc": "In an affliction block: changes the unit's Morale while held (-1000 to 1000).",
+    "origin": "coe5se",
+    "signature": "morale"
    }
   ],
   "group": "Weapon special attributes",
@@ -8981,6 +9630,12 @@
     "origin": "vanilla",
     "signature": "mr",
     "url": "https://www.illwinter.com/coe5/coe5modding.pdf#page=4"
+   },
+   {
+    "context": "With CoE5SE",
+    "doc": "In an affliction block: changes the unit's Magic Resistance while held (-1000 to 1000).",
+    "origin": "coe5se",
+    "signature": "mr"
    }
   ],
   "group": "Monster modding: start, basic, copy and clear, weapons",
@@ -9281,10 +9936,10 @@
  },
  "newaffliction": {
   "args": {
-   "Marsh Fever": "In double quotes, as the unit stats screen shows it."
+   "Marsh Fever": "In double quotes, as shown on the unit stats screen."
   },
   "declaredIn": "Anywhere",
-  "doc": "Creates an affliction of your mod, shown on the unit stats screen. A Lua script gives it its effect.",
+  "doc": "Creates a custom affliction; a later one with the same name replaces it. Add stats, timed outcomes, or a Lua hook.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/afflictions/#newaffliction",
   "group": "CoE5SE",
   "kinds": [
@@ -9295,10 +9950,10 @@
  },
  "newblesspool": {
   "args": {
-   "name": "Place in double quotes (case-insensitive)."
+   "name": "Pool name in double quotes (case-insensitive)."
   },
   "declaredIn": "Anywhere",
-  "doc": "Creates a custom blessing pool. Follow with addbless entries and end, then grant effects from it with gainbless.",
+  "doc": "Creates a custom blessing pool. Put addbless entries on the lines below (optional end), then grant effects with gainbless.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#newblesspool",
   "group": "CoE5SE",
   "kinds": [
@@ -9324,20 +9979,21 @@
   "signature": "newclass"
  },
  "newcorpsekind": {
-  "doc": "A CoE5SE command.",
+  "doc": "Legacy name of newcorpsetype.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
   ],
+  "legacyOf": "newcorpsetype",
   "origin": "coe5se",
   "signature": "newcorpsekind"
  },
  "newcorpsetype": {
   "args": {
-   "Uruk-hai": "Corpse type name in double quotes, case-insensitive."
+   "Uruk-hai": "Corpse type or group name in double quotes, case-insensitive."
   },
   "declaredIn": "Anywhere",
-  "doc": "Declares a new corpse type for your monsters to leave and your rituals and events to use.",
+  "doc": "Declares a custom corpse type (vanilla base or bypassvanillacorpse) or opens a group for addcorpsetype lines. Later declarations replace.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#newcorpsekind",
   "group": "CoE5SE",
   "kinds": [
@@ -9421,7 +10077,7 @@
    "list": "The list's name, in double quotes."
   },
   "declaredIn": "Anywhere",
-  "doc": "Creates a list of commander names; naming the list again, in any mod, adds to it.",
+  "doc": "Creates a commander nametype. Reusing a name replaces the list; use selectnametype to add to it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/commander-names/#newnametype",
   "group": "CoE5SE",
   "kinds": [
@@ -9525,7 +10181,7 @@
    "name": "Sub-page identifier: 1 to 32 letters, digits, and _, starting with a letter (unique per mod, case-insensitive)."
   },
   "declaredIn": "Anywhere",
-  "doc": "Puts the settings after it on a sub-page, up to the next newsettingpage.",
+  "doc": "Puts the settings after it on a sub-page, up to the next newsettingpage. Optional end closes only the page declaration.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#newsettingpage",
   "group": "CoE5SE",
   "kinds": [
@@ -9640,7 +10296,7 @@
    "name": "The pack's name, in double quotes."
   },
   "declaredIn": "Anywhere",
-  "doc": "Starts a sprite pack: the pictures named by the spr lines right under it, one file or folder ending in / a line.",
+  "doc": "Starts a sprite pack from the following spr lines (one file or folder ending in / per line). Optional end.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/terrain-scatter/#newspritepack",
   "group": "CoE5SE",
   "kinds": [
@@ -9656,6 +10312,12 @@
     "doc": "also sets target unit",
     "origin": "vanilla",
     "signature": "newunits <player> \"monsters\""
+   },
+   {
+    "context": "With CoE5SE",
+    "doc": "Spawns units from this string or following addstring lines at random (events and growtime afflictions); takes faction names in events.",
+    "origin": "coe5se",
+    "signature": "newunits <player> \"<monsters>\""
    }
   ],
   "group": "Event actions",
@@ -9664,6 +10326,17 @@
   ],
   "origin": "vanilla",
   "signature": "newunits <player> \"monsters\""
+ },
+ "newvfx": {
+  "declaredIn": "Anywhere",
+  "doc": "Creates a custom visual effect for your mod. Start with copyvfx on the next line.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#newvfx",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "newvfx"
  },
  "newweapon": {
   "docs": [
@@ -9877,6 +10550,17 @@
   "origin": "vanilla",
   "signature": "nodrown"
  },
+ "noenchherereq": {
+  "declaredIn": "Ritual only",
+  "doc": "Requires the player not to hold this named enchantment (or vanilla number) on the square to cast.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#noenchherereq",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "noenchherereq"
+ },
  "noeventvarreq": {
   "docs": [
    {
@@ -9913,7 +10597,7 @@
     "signature": "noexplode <part> ..."
    },
    {
-    "doc": "No die explodes in a weapon or addstring between the two lines.",
+    "doc": "No die explodes in a weapon or addstring between the two lines. noexplode end is optional; a bare end never closes the range.",
     "origin": "coe5se",
     "signature": "noexplode start, then noexplode end"
    }
@@ -10887,18 +11571,14 @@
   "signature": "passwall"
  },
  "path": {
-  "args": {
-   "nbr": "A path number, 1 to 69."
-  },
-  "declaredIn": "Spell only",
-  "doc": "The spell's magic path: a game path's number, or a path's name in quotes. Needed.",
-  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spells/#path",
+  "doc": "Legacy name of spellpath.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
   ],
+  "legacyOf": "spellpath",
   "origin": "coe5se",
-  "signature": "path <nbr>, 0 to 469, or path \"<name>\""
+  "signature": "path"
  },
  "pathboost": {
   "docs": [
@@ -11727,6 +12407,17 @@
   "origin": "vanilla",
   "signature": "protection <value>"
  },
+ "purgeguilds": {
+  "declaredIn": "Ritual only",
+  "doc": "Removes every vanilla guild from the square. purgeguilds 0 turns it off.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#purgeguilds",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "purgeguilds"
+ },
  "purple": {
   "docs": [
    {
@@ -11756,7 +12447,7 @@
    {
     "args": {
      "amount": "A whole number, or open-ended dice with lowercase d (such as 1d6+100).",
-     "type": "A vanilla type or a custom corpse type in double quotes (optional, defaults to human)."
+     "type": "A vanilla type or a single custom corpse type (not a group) in double quotes (optional, defaults to human)."
     },
     "context": "With numbers after it (CoE5SE)",
     "doc": "With a type, creates corpses of this type instead of human corpses. Also takes dice for a random amount, like 1d6+100, and works in events.",
@@ -11805,18 +12496,15 @@
   "signature": "raiseanimals"
  },
  "raisecorpses": {
-  "args": {
-   "Fell Beast": "A vanilla type, a group (humanoid, animal, or all), or a custom corpse type in double quotes."
-  },
   "declaredIn": "Ritual only",
-  "doc": "Like raisedead, but turns the corpses on the caster's square into this monster. A number after the name sets the max.",
+  "doc": "Like raisedead, turning matching corpses into the monster named by the following raiseinto. Optional number after type sets the cap.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#raisecorpses",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "raisecorpses largeanimal \"Fell Beast\" 2"
+  "signature": "raisecorpses largeanimal 2, then raiseinto \"Fell Beast\""
  },
  "raisedead": {
   "docs": [
@@ -11845,13 +12533,27 @@
   "origin": "vanilla",
   "signature": "raisedead"
  },
+ "raiseinto": {
+  "args": {
+   "Fell Beast": "Monster name in double quotes (up to 47 characters)."
+  },
+  "declaredIn": "Ritual only",
+  "doc": "Required immediately after raisecorpses or farraisecorpses: sets the raised monster (prefix c* for commanders).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#raiseinto",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "raiseinto \"Fell Beast\""
+ },
  "randartifact": {
   "declaredIn": "Ritual only",
-  "doc": "Gives the caster a random magic item; with a group, from that group or from items in no group.",
+  "doc": "Gives the caster a random magic item; with a group, from that group or ungrouped items unless itemgrouponly is set.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#randartifact",
   "forms": [
    {
-    "doc": "Gives the caster a random magic item; with a group, from that group or from items in no group.",
+    "doc": "Gives the caster a random magic item; with a group, from that group or ungrouped items unless itemgrouponly is set.",
     "origin": "coe5se",
     "signature": "randartifact"
    },
@@ -11859,7 +12561,7 @@
     "args": {
      "nbr": "An item group, by name or number."
     },
-    "doc": "Gives the caster a random magic item from that group number, or from items in no group.",
+    "doc": "Gives the caster a random magic item from that group number, or ungrouped items unless itemgrouponly is set.",
     "origin": "coe5se",
     "signature": "randartifact <nbr>"
    },
@@ -11867,7 +12569,7 @@
     "args": {
      "group": "An item group, by name or number."
     },
-    "doc": "Gives the caster a random magic item from that group, or from items in no group.",
+    "doc": "Gives the caster a random magic item from that group, or ungrouped items unless itemgrouponly is set.",
     "origin": "coe5se",
     "signature": "randartifact <group>"
    }
@@ -12238,6 +12940,12 @@
     "doc": "Sets the default deployment rank for the monster. -1 = back, 0 = mid, 1 = front",
     "origin": "vanilla",
     "signature": "rank <nbr>"
+   },
+   {
+    "context": "With CoE5SE",
+    "doc": "In an affliction block: shifts preferred battle rank while held (-1000 to 1000), within back, middle, and front.",
+    "origin": "coe5se",
+    "signature": "rank"
    }
   ],
   "group": "Monster modding: start, basic, copy and clear, weapons",
@@ -12329,13 +13037,12 @@
    },
    {
     "args": {
-     "monster": "Target monster name in double quotes.",
-     "type": "Restricts this line to victims leaving a specific corpse type or group (optional, vanilla or custom in double quotes)."
+     "monster": "Target monster name in double quotes."
     },
     "context": "With numbers after it (CoE5SE)",
-    "doc": "A victim killed by the weapon becomes this monster instead of a Soulless; with a corpse type, only victims that leave a corpse of that type.",
+    "doc": "Killed victims become this monster instead of a Soulless. Use reanimatecorpse and reanimateinto to filter by corpse type.",
     "origin": "coe5se",
-    "signature": "reanimate [<type>] \"<monster>\""
+    "signature": "reanimate \"<monster>\""
    }
   ],
   "group": "Monster and magic item attributes (the manual lists them under each)",
@@ -12344,6 +13051,28 @@
   ],
   "origin": "vanilla",
   "signature": "reanimate <value>"
+ },
+ "reanimatecorpse": {
+  "declaredIn": "Weapon only",
+  "doc": "Converts slain victims leaving this corpse type into the monster named by the following reanimateinto.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#reanimatecorpse",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "reanimatecorpse"
+ },
+ "reanimateinto": {
+  "declaredIn": "Weapon only",
+  "doc": "Required immediately after reanimatecorpse: sets the monster raised from matching corpses (no c*).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#reanimateinto",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "reanimateinto"
  },
  "rearpos": {
   "docs": [
@@ -12526,6 +13255,17 @@
   "origin": "vanilla",
   "signature": "reclimiter \"string\""
  },
+ "recname": {
+  "declaredIn": "Class, Terrain",
+  "doc": "Display name for the previous recruitment offer (up to 47 characters). Required whenever recxunits or recxcom is used.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/recruitment/#recname",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "recname"
+ },
  "recterr": {
   "docs": [
    {
@@ -12542,6 +13282,17 @@
   "origin": "vanilla",
   "signature": "recterr <terrain nbr>"
  },
+ "recvariant": {
+  "declaredIn": "Class, Terrain",
+  "doc": "Opens a selectable variant for the previous recruitment offer. Players cycle variants by price; all cost the same.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/recruitment/#recvariant",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "recvariant"
+ },
  "recwizchance": {
   "docs": [
    {
@@ -12557,6 +13308,17 @@
   ],
   "origin": "vanilla",
   "signature": "recwizchance <bonus>"
+ },
+ "recxcom": {
+  "declaredIn": "Class, Terrain",
+  "doc": "Adds a commander to the previous recruitment offer for the same price. Following recxunits join its squad.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/recruitment/#recxcom",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "recxcom"
  },
  "recxcost": {
   "docs": [
@@ -12576,6 +13338,17 @@
   "tables": [
    "classes.md#resource-types"
   ]
+ },
+ "recxunits": {
+  "declaredIn": "Class, Terrain",
+  "doc": "Adds extra units to the previous recruitment offer for the same price. Offer requires recname.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/recruitment/#recxunits",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "recxunits"
  },
  "reducetown": {
   "docs": [
@@ -12887,6 +13660,17 @@
   ],
   "origin": "vanilla",
   "signature": "removeitem \"item name\""
+ },
+ "remsquareench": {
+  "declaredIn": "Ritual only",
+  "doc": "Removes the player's named enchantment (or vanilla number) from the square.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#remsquareench",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "remsquareench"
  },
  "remterr": {
   "docs": [
@@ -13495,12 +14279,26 @@
   "origin": "vanilla",
   "signature": "seepast"
  },
- "selectblesspool": {
+ "selectaffliction": {
   "args": {
-   "name": "Pool name in double quotes (case-insensitive): \"Blessed\", \"Dark Blessing\", or a custom pool already declared earlier in your mod or in a mod loaded before it."
+   "Marsh Fever": "Declared affliction name in double quotes."
   },
   "declaredIn": "Anywhere",
-  "doc": "Selects an existing pool (\"Blessed\", \"Dark Blessing\", or a custom pool) to edit with addbless, removebless, or clearblesspool.",
+  "doc": "Opens an existing mod affliction for editing. Single values override; timed actions append.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/afflictions/#selectaffliction",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectaffliction \"Marsh Fever\""
+ },
+ "selectblesspool": {
+  "args": {
+   "name": "Same pool names as selectglobalblesspool."
+  },
+  "declaredIn": "Class only",
+  "doc": "Inside a class block: selects a pool (custom, \"Blessed\", \"Dark Blessing\", or \"Magic Tattoo\") to customize for that class alone.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#selectblesspool",
   "group": "CoE5SE",
   "kinds": [
@@ -13537,6 +14335,35 @@
    "classes.md#class-numbers"
   ]
  },
+ "selectcorpsetype": {
+  "args": {
+   "name": "Custom corpse type or group name in double quotes.",
+   "type": "Optional (single types only)."
+  },
+  "declaredIn": "Anywhere",
+  "doc": "Opens a custom corpse type (to change its vanilla base) or group (to add or clear types).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/corpses/#selectcorpsetype",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectcorpsetype \"<name>\" [<type>\\"
+ },
+ "selectfaction": {
+  "args": {
+   "name": "Declared mod faction name in double quotes."
+  },
+  "declaredIn": "Anywhere",
+  "doc": "Opens an existing mod faction for editing. Single values override; spawns, units, avoid, and terrain claims append.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/factions/#selectfaction",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectfaction \"<name>\""
+ },
  "selectfx": {
   "docs": [
    {
@@ -13553,6 +14380,20 @@
   ],
   "origin": "vanilla",
   "signature": "selectfx <fx nbr>"
+ },
+ "selectglobalblesspool": {
+  "args": {
+   "name": "\"Blessed\", \"Dark Blessing\", \"Magic Tattoo\" (display fields only; effects cannot be edited), or a declared custom pool, in double quotes (case-insensitive)."
+  },
+  "declaredIn": "Anywhere",
+  "doc": "Selects a custom pool, \"Blessed\", \"Dark Blessing\", or \"Magic Tattoo\" (blessname, icon, and descr only) to edit for every class.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/blessing-pools/#selectglobalblesspool",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectglobalblesspool \"<name>\""
  },
  "selectitem": {
   "docs": [
@@ -13586,6 +14427,20 @@
   "origin": "vanilla",
   "signature": "selectmonster \"monster name\" [<offset>]"
  },
+ "selectnametype": {
+  "args": {
+   "list": "List name in double quotes."
+  },
+  "declaredIn": "Anywhere",
+  "doc": "Opens an existing mod commander nametype so subsequent addname lines append to it.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/commander-names/#selectnametype",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectnametype \"<list>\""
+ },
  "selectritual": {
   "docs": [
    {
@@ -13603,12 +14458,55 @@
   "origin": "vanilla",
   "signature": "selectritual \"name\" [<offs>]"
  },
+ "selectsetting": {
+  "args": {
+   "name": "Setting identifier."
+  },
+  "declaredIn": "Anywhere",
+  "doc": "Edits a declared setting's default (not keys), label, tip, or existing choice options/tips. Follow with matchmod if ambiguous.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#selectsetting",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectsetting <name>"
+ },
+ "selectsettingpage": {
+  "args": {
+   "name": "Sub-page identifier."
+  },
+  "declaredIn": "Anywhere",
+  "doc": "Renames a declared setting sub-page with label. Follow with matchmod if ambiguous.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/mod-settings/#selectsettingpage",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectsettingpage <name>"
+ },
+ "selectspell": {
+  "args": {
+   "name": "Spell name in double quotes (up to 47 characters).",
+   "offset": "Zero-based index when multiple spells share the name (0 is first, optional), as with selectritual."
+  },
+  "declaredIn": "Anywhere",
+  "doc": "Opens an existing vanilla or earlier-mod spell to edit. Pair with matchspellpath when multiple spells share a name.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spells/#selectspell",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectspell \"<name>\" [<offset>]"
+ },
  "selectspellpath": {
   "args": {
    "nbr": "A path number."
   },
   "declaredIn": "Anywhere",
-  "doc": "Selects a path to rename for every mod; follow it with vanilla's name line.",
+  "doc": "Selects a path to rename across all mods. Follow with vanilla's name line (optional end).",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spell-paths/#selectspellpath",
   "group": "CoE5SE",
   "kinds": [
@@ -13616,6 +14514,20 @@
   ],
   "origin": "coe5se",
   "signature": "selectspellpath <nbr> or selectspellpath \"<name>\", then name \"<name>\""
+ },
+ "selectspritepack": {
+  "args": {
+   "name": "Pack name in double quotes, case-sensitive."
+  },
+  "declaredIn": "Anywhere",
+  "doc": "Replaces all sprites in a declared sprite pack while preserving scatter settings. Follow with matchmod if ambiguous.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/terrain-scatter/#selectspritepack",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectspritepack \"<name>\" (optional matchmod \"<mod>\" on next line)"
  },
  "selectterr": {
   "docs": [
@@ -13648,6 +14560,17 @@
   ],
   "origin": "vanilla",
   "signature": "selectterrgroup <terrgroup nbr>"
+ },
+ "selectvfx": {
+  "declaredIn": "Anywhere",
+  "doc": "Opens an existing custom effect, or edits a vanilla visual effect globally across every weapon, wall, and trap.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#selectvfx",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "selectvfx"
  },
  "selectweapon": {
   "docs": [
@@ -14267,7 +15190,7 @@
  },
  "small": {
   "declaredIn": "Monster, Magic item",
-  "doc": "Makes the unit small: a Soulless raised from it is a Little Soulless. small 0 takes it off.",
+  "doc": "Makes the unit small: a Soulless raised from it is a Little Soulless. Use small 0 to remove.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#small",
   "group": "CoE5SE",
   "kinds": [
@@ -14571,6 +15494,20 @@
   "origin": "vanilla",
   "signature": "specpow <value>"
  },
+ "spellpath": {
+  "args": {
+   "nbr": "A path number, 1 to 69."
+  },
+  "declaredIn": "Spell only",
+  "doc": "The spell's magic path: a game path's number, or a path's name in quotes. Needed.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spells/#path",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "spellpath <nbr>, 0 to 469, or spellpath \"<name>\""
+ },
  "spellrange": {
   "docs": [
    {
@@ -14596,10 +15533,14 @@
     "signature": "spellweapon <path> <level>"
    },
    {
-    "context": "With CoE5SE",
-    "doc": "Takes a path's name in double quotes where vanilla takes its number. Put the line in the .c5se or on a #!@ line.",
+    "args": {
+     "level": "1 to 9 (values above 9 clamp to 9).",
+     "path or nbr": "Path name in double quotes, or number 1 to 469."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "On a monster, takes a path name in quotes. In a ritual, event, or item, permanently teaches a unit that magic path.",
     "origin": "coe5se",
-    "signature": "spellweapon \"<path>\" <level>"
+    "signature": "spellweapon \"<path>\"|<nbr> <level>"
    }
   ],
   "group": "Monster modding: start, basic, copy and clear, weapons",
@@ -14657,6 +15598,17 @@
   "origin": "vanilla",
   "signature": "spellweaponbonus <path> <level>"
  },
+ "spellweaponitem": {
+  "declaredIn": "Magic item only",
+  "doc": "On a magic item: grants this magic path while held (0 suppresses while held). Up to 7 per item.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/spell-paths/#spellweaponitem",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "spellweaponitem"
+ },
  "spellweaponsingle": {
   "docs": [
    {
@@ -14696,12 +15648,22 @@
   "signature": "spiritsight"
  },
  "split": {
+  "doc": "On death, becomes the first monster (keeping items/XP) and spawns each extra line beside it. Skips corpse and Extra Life.",
   "docs": [
    {
     "context": "Monsters",
     "doc": "Value = dmg required in % for splitting into next monster (like a slime).",
     "origin": "vanilla",
     "signature": "split <value>"
+   },
+   {
+    "args": {
+     "monster": "Replacement monster name in double quotes (one per line, up to 16; names may repeat)."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "Monster only (up to 16 lines, stacking across mods; split 0 or clearspec removes). On death, transforms into the first line's monster at full HP (keeping items, XP, afflictions, army) and spawns each extra line beside it without items. No corpse, death explosion, or Extra Life. Vanilla split <value> is unchanged.",
+    "origin": "coe5se",
+    "signature": "split \"<monster>\""
    }
   ],
   "group": "Monster and magic item attributes (the manual lists them under each)",
@@ -14814,6 +15776,7 @@
   "signature": "+squareactivated"
  },
  "squareench": {
+  "doc": "Places this named square enchantment (1-63 chars) or vanilla enchantment number; ends if the square changes hands. 0 clears.",
   "docs": [
    {
     "context": "Rituals",
@@ -15093,6 +16056,12 @@
     "doc": "Strength: 4 a human soldier, 8 a troll, 10 to 12 giants and dragons.",
     "origin": "vanilla",
     "signature": "str <nbr>"
+   },
+   {
+    "context": "With CoE5SE",
+    "doc": "In an affliction block: changes the unit's Strength and damage bonus while held (-1000 to 1000).",
+    "origin": "coe5se",
+    "signature": "str"
    }
   ],
   "group": "Monster modding: start, basic, copy and clear, weapons",
@@ -15663,6 +16632,18 @@
   "origin": "vanilla",
   "signature": "+terrain <terr nbr>"
  },
+ "terrainart": {
+  "args": {
+   "terrain": "Your mod's terrain, a number past 355 or its name in double quotes."
+  },
+  "doc": "Defines map visuals for a custom terrain; follow with terrainground or terraindecor. Later blocks replace earlier ones.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "terrainart <terrain>"
+ },
  "terraincenter": {
   "args": {
    "pack": "A sprite pack of your mod, by name in double quotes.",
@@ -15679,6 +16660,20 @@
   "origin": "coe5se",
   "signature": "terraincenter \"<pack>\" <size> [<version>]"
  },
+ "terrainclearcenter": {
+  "args": {
+   "radius": "0 to 100, percent of a square."
+  },
+  "declaredIn": "Terrain only",
+  "doc": "Follows terrainscatter: keeps sprites out of a center circle (radius 0 to 100 percent of a square).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/terrain-scatter/#terrainclearcenter",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "terrainclearcenter <radius>"
+ },
  "terraindecor": {
   "args": {
    "terrain": "The vanilla terrain whose decorations it takes, by number or its name in double quotes."
@@ -15693,31 +16688,39 @@
  },
  "terrainground": {
   "args": {
-   "terrain": "The vanilla terrain whose ground it takes, by number or its name in double quotes."
+   "terrain": "Vanilla terrain by number or name in double quotes."
   },
-  "doc": "Gives the terrain's squares a vanilla terrain's ground, or your picture in its place.",
+  "doc": "Applies a vanilla terrain's ground (follow with spr for a custom texture). Persists beneath later buildings or forests.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "terrainground <terrain> [\"./<file>.tga\"]"
+  "signature": "terrainground <terrain>, and spr \"./<file>.tga\" under it for a picture (or the file on the line itself, as released)"
  },
  "terrainlooks": {
-  "args": {
-   "terrain": "Your mod's terrain, a number past 355 or its name in double quotes."
-  },
-  "doc": "Starts the looks of a mod's terrain; follow it with terrainground or terraindecor.",
+  "doc": "Legacy name of terrainart.",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "legacyOf": "terrainart",
+  "origin": "coe5se",
+  "signature": "terrainlooks"
+ },
+ "terrainrec": {
+  "declaredIn": "Class, Terrain",
+  "doc": "Raises the previous recruitment offer's chance for each owned square of this terrain (0 to 1999). Repeat for more terrains.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/recruitment/#terrainrec",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "terrainlooks <terrain>"
+  "signature": "terrainrec"
  },
  "terrainscatter": {
   "args": {
-   "clearcenter radius": "Keeps the pieces out of a circle in the middle of the square, as the Brigand Lair's trees stand around it.",
    "count": "Pieces on each square, 1 to 100, at full graphics detail.",
    "pack": "A sprite pack of your mod, by name in double quotes.",
    "shade": "0 to 100: how much darker a piece may be drawn than its picture.",
@@ -15733,7 +16736,7 @@
    "coe5se"
   ],
   "origin": "coe5se",
-  "signature": "terrainscatter \"<pack>\" <count> <size> <sway> <shade> [clearcenter <radius>] [<version>]"
+  "signature": "terrainscatter \"<pack>\" <count> <size> <sway> <shade> [<version>]"
  },
  "terrainsprite": {
   "args": {
@@ -16182,6 +17185,50 @@
   "tables": [
    "weapons.md#target-ranks-trgrank"
   ]
+ },
+ "tripleentity": {
+  "declaredIn": "Monster only",
+  "doc": "Marks this monster as part 1, 2, or 3 of a Triple Entity (declare all three consecutively). 0 removes.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#tripleentity",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "tripleentity"
+ },
+ "tripleentityrejoin": {
+  "declaredIn": "Ritual only",
+  "doc": "In a ritual: summons the caster's other two Triple Entity parts to the caster's square under the caster's control.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#tripleentityrejoin",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "tripleentityrejoin"
+ },
+ "tripleentityspellpath": {
+  "declaredIn": "Monster only",
+  "doc": "Sets the one magic path that never drops when a Triple Entity's parts are separated.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#tripleentityspellpath",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "tripleentityspellpath"
+ },
+ "tripleentityterrain": {
+  "declaredIn": "Monster only",
+  "doc": "Sets the terrain number or group where independent Triple Entity parts gather. Doesn't move player units.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#tripleentityterrain",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "tripleentityterrain"
  },
  "troll": {
   "docs": [
@@ -16674,6 +17721,39 @@
   "origin": "vanilla",
   "signature": "+vargreater <var> <value>"
  },
+ "variantcom": {
+  "declaredIn": "Class only",
+  "doc": "Adds an alternate starting commander, rolled at random with setmaincom. Put after clearstartunits.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/classes/#variantcom",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "variantcom"
+ },
+ "variantinto": {
+  "declaredIn": "Class only",
+  "doc": "Sets the replacement monster for the preceding variantunit.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/classes/#variantinto",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "variantinto"
+ },
+ "variantunit": {
+  "declaredIn": "Class only",
+  "doc": "Replaces a starting unit or extra commander when the preceding variantcom is picked. Requires variantinto on the next line.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/classes/#variantunit",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "variantunit"
+ },
  "varlesser": {
   "docs": [
    {
@@ -16777,6 +17857,160 @@
    "parser"
   ],
   "origin": "vanilla"
+ },
+ "vfx": {
+  "declaredIn": "Weapon only",
+  "doc": "Sets a weapon's strike visual effect by name or number (1-239), like vanilla look.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfx",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfx"
+ },
+ "vfxcolor": {
+  "declaredIn": "Weapon, Visual effect",
+  "doc": "Sets the color of the weapon's look, its smoke included.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#lookcolor",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxcolor"
+ },
+ "vfxduration": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: sets particle lifetime in milliseconds (10 to 10000).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxduration",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxduration"
+ },
+ "vfxparticles": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: sets particle count (0 to 2000; 0 hides the whole effect unless vfxsmokeparticles is set).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxparticles",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxparticles"
+ },
+ "vfxrise": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: sets particle upward pull (-500 to 500; negative pulls down).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxrise",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxrise"
+ },
+ "vfxsize": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: sets particle size percent (10 to 1000; 100 matches copied effect).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxsize",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxsize"
+ },
+ "vfxsmokecolor": {
+  "declaredIn": "Weapon, Visual effect",
+  "doc": "Tints only the smoke of a weapon's strike look/vfx or a VFX block (RGB 0 to 255). Overrides vfxcolor.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxsmokecolor",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxsmokecolor"
+ },
+ "vfxsmokeduration": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: sets smoke particle lifetime in milliseconds (10 to 10000).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxsmokeduration",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxsmokeduration"
+ },
+ "vfxsmokeparticles": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: sets smoke particle count (0 to 2000; 0 hides smoke).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxsmokeparticles",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxsmokeparticles"
+ },
+ "vfxsmokerise": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: sets smoke upward pull (-500 to 500; negative pulls down).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxsmokerise",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxsmokerise"
+ },
+ "vfxsmokesize": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: sets smoke particle size percent (10 to 1000; 100 matches copied effect).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxsmokesize",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxsmokesize"
+ },
+ "vfxsmokespeed": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: sets smoke outward speed (0 to 500).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxsmokespeed",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxsmokespeed"
+ },
+ "vfxsmokespr": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: replaces smoke particle sprite with a .tga/.png file or animation folder.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxsmokespr",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxsmokespr"
+ },
+ "vfxspeed": {
+  "declaredIn": "Visual effect only",
+  "doc": "In a VFX block: sets particle outward speed (0 to 500; vanilla uses 0 to 50).",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/weapon-traits/#vfxspeed",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "vfxspeed"
  },
  "visible": {
   "docs": [
@@ -16906,6 +18140,20 @@
   "origin": "vanilla",
   "signature": "wall"
  },
+ "wallcover": {
+  "args": {
+   "value": "Cover added on walls (negative values lower the piece's cover; 0 removes it)."
+  },
+  "declaredIn": "Monster, Magic item",
+  "doc": "Adds Wall Cover while standing on a battlefield wall piece, stacking on the piece's cover. 0 removes.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#wallcover",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "wallcover <value>"
+ },
  "wallkill": {
   "docs": [
    {
@@ -16922,6 +18170,20 @@
   ],
   "origin": "vanilla",
   "signature": "wallkill"
+ },
+ "wallrangebonus": {
+  "args": {
+   "value": "Extra range on walls in sieges (negative values shorten range; 0 removes it)."
+  },
+  "declaredIn": "Monster, Magic item",
+  "doc": "Adds Wall Range Bonus on a wall piece during a siege (weapons with range 3+). 0 removes.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#wallrangebonus",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "wallrangebonus <value>"
  },
  "walls": {
   "docs": [
