@@ -301,7 +301,7 @@
    },
    {
     "args": {
-     "monsters": "Summoning string in double quotes."
+     "monsters": "A summoning string in double quotes."
     },
     "context": "With numbers after it (CoE5SE)",
     "doc": "Adds another random summoning option to the preceding newunits.",
@@ -1117,6 +1117,17 @@
   "origin": "vanilla",
   "signature": "anchored"
  },
+ "andterr": {
+  "declaredIn": "Ritual only",
+  "doc": "Starts another terrain requirement for the caster's square, even after a nearby command. The square must satisfy every requirement.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#andterr",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "andterr"
+ },
  "animal": {
   "docs": [
    {
@@ -1211,7 +1222,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "In an affliction block: changes the unit's Armor while held (-1000 to 1000).",
+    "doc": "Changes the afflicted unit's Armor by -1000 to 1000.",
     "origin": "coe5se",
     "signature": "armor"
    }
@@ -1486,7 +1497,7 @@
  },
  "battleaff": {
   "declaredIn": "Affliction only",
-  "doc": "Makes the affliction a battle affliction: vanilla's cures heal it, and a unit's vanilla affres also applies to it.",
+  "doc": "Allows vanilla cures and affres to work. The affliction still never appears as a random battle wound.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/afflictions/#battleaff",
   "group": "CoE5SE",
   "kinds": [
@@ -2404,7 +2415,7 @@
  },
  "clearaffliction": {
   "declaredIn": "Affliction only",
-  "doc": "Strips battleaff, stat changes, growtime, and timed outcomes from the open affliction. Keeps name, descr, and icon.",
+  "doc": "Removes battleaff, stat changes, growtime and its actions. Keeps the affliction's name, description and icon.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/afflictions/#clearaffliction",
   "group": "CoE5SE",
   "kinds": [
@@ -3402,7 +3413,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "In an affliction or blessing pool block: sets the description shown when clicking it on the unit stats screen.",
+    "doc": "Sets the description players see when they click the affliction or view the blessing pool.",
     "origin": "coe5se",
     "signature": "descr \"<text>\""
    }
@@ -3685,6 +3696,42 @@
   "origin": "vanilla",
   "signature": "diseaseshield <0-1>"
  },
+ "disenchant": {
+  "declaredIn": "Monster, Magic item",
+  "doc": "Gives commanders an order (3 AP) that removes all enemy enchantments and guilds on their square. AI uses it too. 0 removes.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#disenchant",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "disenchant"
+ },
+ "disenchantable": {
+  "declaredIn": "Ritual only",
+  "doc": "Lets any enemy commander standing on the square remove this ritual's enchantment for 3 AP (pair with guildsquareench). AI uses it too. 0 removes.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#disenchantable",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "disenchantable"
+ },
+ "disenchantname": {
+  "args": {
+   "name": "Order name in double quotes (length limit)."
+  },
+  "declaredIn": "Monster, Magic item, Ritual",
+  "doc": "Sets the label of a disenchant or disenchantable order (up to 16 characters; defaults to Disenchant). Declare on the same monster, item, or ritual.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/monster-traits/#disenchantname",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "disenchantname \"<name>\""
+ },
  "displaced": {
   "docs": [
    {
@@ -3729,7 +3776,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "With an affliction name: hit deals no damage and gives that affliction (chance 1-100, default 100); a missed roll does nothing.",
+    "doc": "Inflicts the named affliction on hit (1 to 100%, default 100%) without dealing damage. Use attack value 0 to avoid vanilla afflictions.",
     "origin": "coe5se",
     "signature": "dmg"
    }
@@ -4050,13 +4097,24 @@
  },
  "enchadventurer": {
   "declaredIn": "Ritual only",
-  "doc": "1 gives a 50% monthly chance to spawn an adventurer (none while 8 are present). 0 off.",
+  "doc": "1 gives a 50% monthly chance to spawn an adventurer for the caster while fewer than 8 are on the square. 0 disables it.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
   ],
   "origin": "coe5se",
   "signature": "enchadventurer"
+ },
+ "enchaff": {
+  "declaredIn": "Ritual only",
+  "doc": "Afflicts the caster's units and allies on the square: monthly 0 to 100% chance per unit. Takes custom or vanilla names; 0 removes.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#enchaff",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchaff"
  },
  "enchantedgate": {
   "docs": [
@@ -4076,7 +4134,7 @@
  },
  "enchbrigand": {
   "declaredIn": "Ritual only",
-  "doc": "Monthly chance to spawn brigands (0 to 4; 25% per point).",
+  "doc": "Sets the monthly chance to spawn brigands for the caster. Use 0 to 4 for a 25% chance per point.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4084,9 +4142,20 @@
   "origin": "coe5se",
   "signature": "enchbrigand"
  },
+ "enchenemyaff": {
+  "declaredIn": "Ritual only",
+  "doc": "Afflicts all units outside the caster's team on the square (Independents included): monthly 0 to 100% chance. Requires guildsquareench; 0 removes.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#enchenemyaff",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "enchenemyaff"
+ },
  "enchenemygold": {
   "declaredIn": "Ritual only",
-  "doc": "Monthly gold income (-1000 to 1000) while another team holds the square. Needs guildsquareench.",
+  "doc": "Changes monthly gold income for the enemy holding the square (-1000 to 1000). The square's income can't fall below 0. Requires guildsquareench.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4096,7 +4165,7 @@
  },
  "enchenemyiron": {
   "declaredIn": "Ritual only",
-  "doc": "Monthly iron income (-1000 to 1000) while another team holds the square. Needs guildsquareench.",
+  "doc": "Changes monthly iron income for the enemy holding the square (-1000 to 1000). The square's income can't fall below 0. Requires guildsquareench.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4106,7 +4175,7 @@
  },
  "enchenemysummon": {
   "declaredIn": "Ritual only",
-  "doc": "Monthly percent chance (0 to 100) to summon an addstring line while another team holds the square. Needs guildsquareench.",
+  "doc": "Monthly chance (0 to 100%) to summon units for the caster while the caster's team doesn't hold the square. Requires guildsquareench and addstring.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4116,7 +4185,7 @@
  },
  "enchenemytrade": {
   "declaredIn": "Ritual only",
-  "doc": "Monthly trade income (-1000 to 1000) while another team holds the square. Needs guildsquareench.",
+  "doc": "Changes monthly trade income for the enemy holding the square (-1000 to 1000). The square's income can't fall below 0. Requires guildsquareench.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4126,7 +4195,7 @@
  },
  "enchfort": {
   "declaredIn": "Ritual only",
-  "doc": "1 adds walls and a gate on a village or oasis, or upgrades a wooden gate to iron elsewhere. 0 off.",
+  "doc": "1 adds walls and a gate to villages and oases. Elsewhere it upgrades wooden gates to iron. Protects whoever holds the square. 0 disables it.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4136,7 +4205,7 @@
  },
  "enchgold": {
   "declaredIn": "Ritual only",
-  "doc": "Monthly gold income (-1000 to 1000) from this enchantment while the owner's team holds the square.",
+  "doc": "Changes the square's monthly gold income by -1000 to 1000 while the caster's team holds it. Income can't fall below 0.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4146,7 +4215,7 @@
  },
  "enchgoldbonus": {
   "declaredIn": "Ritual only",
-  "doc": "Adds percent bonus (0 to 100; total caps at 100) to all of the owner's gold income.",
+  "doc": "Increases the caster's total gold income by 0 to 100%. Enchantment bonuses stack up to 100%. Class bonuses apply separately.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4155,7 +4224,7 @@
   "signature": "enchgoldbonus"
  },
  "enchherereq": {
-  "doc": "Requires the player to hold this named enchantment (or vanilla number) on the square to cast. 0 clears.",
+  "doc": "The caster must have this enchantment on the square. With several names, the last applies. With several vanilla numbers, the first applies.",
   "docs": [
    {
     "context": "Rituals",
@@ -4174,7 +4243,7 @@
  },
  "enchhide": {
   "declaredIn": "Ritual only",
-  "doc": "Hides the enchantment's name from other players. enchhide 0 turns it off.",
+  "doc": "Hides the ritual's name from other players in Square terrain info. 0 shows it again.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#enchhide",
   "group": "CoE5SE",
   "kinds": [
@@ -4185,7 +4254,7 @@
  },
  "enchiron": {
   "declaredIn": "Ritual only",
-  "doc": "Monthly iron income (-1000 to 1000) from this enchantment while the owner's team holds the square.",
+  "doc": "Changes the square's monthly iron income by -1000 to 1000 while the caster's team holds it. Income can't fall below 0.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4195,7 +4264,7 @@
  },
  "enchironbonus": {
   "declaredIn": "Ritual only",
-  "doc": "Adds percent bonus (0 to 100; total caps at 100) to all of the owner's iron income.",
+  "doc": "Increases the caster's total iron income by 0 to 100%. Enchantment bonuses stack up to 100%. Class bonuses apply separately.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4205,7 +4274,7 @@
  },
  "enchitem": {
   "declaredIn": "Ritual only",
-  "doc": "Adds percent chance (0 to 100) for a magic item for sale on the enchanted square.",
+  "doc": "Adds 0 to 100 percentage points to the caster's monthly chance of a magic item offer during recruitment. Bonuses are cumulative.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4215,7 +4284,7 @@
  },
  "enchlibrary": {
   "declaredIn": "Ritual only",
-  "doc": "Adds library levels (0 to 10) to the enchanted square.",
+  "doc": "Adds 0 to 10 library levels to the square while the caster's team holds it.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4225,7 +4294,7 @@
  },
  "enchmerc": {
   "declaredIn": "Ritual only",
-  "doc": "Monthly chance to spawn mercenaries (0 to 4; 25% per point).",
+  "doc": "Sets the monthly chance to spawn Guild Mercenaries for the caster. Use 0 to 4 for a 25% chance per point.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4235,7 +4304,7 @@
  },
  "enchminebonus": {
   "declaredIn": "Ritual only",
-  "doc": "Adds percent income modifier (-100 to 100) to the owner's mine squares.",
+  "doc": "Changes the caster's income from mine squares by -100 to 100%.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4245,7 +4314,7 @@
  },
  "enchpirate": {
   "declaredIn": "Ritual only",
-  "doc": "Pirate Port only: spawns pirates each month (1 normal crew, 2 larger crew, 0 off).",
+  "doc": "Spawns pirates for the caster at a Pirate Port. Use 1 for a normal crew, 2 for a larger crew or 0 to disable.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4272,7 +4341,7 @@
  },
  "enchseabonus": {
   "declaredIn": "Ritual only",
-  "doc": "Adds percent income modifier (-100 to 100) to the owner's sea squares.",
+  "doc": "Changes the caster's income from sea squares by -100 to 100%.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4282,7 +4351,7 @@
  },
  "enchsummon": {
   "declaredIn": "Ritual only",
-  "doc": "Monthly percent chance (0 to 100) to summon one of the ritual's addstring lines while the owner's team holds the square.",
+  "doc": "Monthly chance (0 to 100%) to summon units for the caster while the caster's team holds the square. Requires addstring.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4292,7 +4361,7 @@
  },
  "enchtrade": {
   "declaredIn": "Ritual only",
-  "doc": "Monthly trade income (-1000 to 1000) from this enchantment while the owner's team holds the square.",
+  "doc": "Changes the square's monthly trade income by -1000 to 1000 while the caster's team holds it. Income can't fall below 0.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -4302,7 +4371,7 @@
  },
  "enchtradebonus": {
   "declaredIn": "Ritual only",
-  "doc": "Adds percent bonus (0 to 100; total caps at 100) to all of the owner's trade income.",
+  "doc": "Increases the caster's total trade income by 0 to 100%. Enchantment bonuses stack up to 100%. Class bonuses apply separately.",
   "group": "CoE5SE",
   "kinds": [
    "coe5se"
@@ -6222,10 +6291,10 @@
    },
    {
     "args": {
-     "turns": "Approximate turns before the affliction ends (1 or more)."
+     "turns": "1 or more."
     },
     "context": "With numbers after it (CoE5SE)",
-    "doc": "In an affliction block: ends the affliction after about this many turns (one sooner or later), then runs its timed actions.",
+    "doc": "Ends the affliction after this many turns, give or take one. Curing it early prevents killunit, newunits and message from running.",
     "origin": "coe5se",
     "signature": "growtime <turns>"
    }
@@ -6253,7 +6322,7 @@
  },
  "guildsquareench": {
   "declaredIn": "Ritual only",
-  "doc": "Places this named square enchantment or vanilla number; persists even when the square changes hands.",
+  "doc": "Enchants the target square by name or vanilla number. The caster keeps the enchantment even if another team takes the square.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#guildsquareench",
   "group": "CoE5SE",
   "kinds": [
@@ -6921,7 +6990,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "In an affliction block: changes maximum Hit Points while held (-1000 to 1000), never below 1.",
+    "doc": "Changes the afflicted unit's maximum Hit Points by -1000 to 1000, with a minimum of 1.",
     "origin": "coe5se",
     "signature": "hp"
    }
@@ -7063,10 +7132,10 @@
    },
    {
     "args": {
-     "nbr or ./file": "A vanilla icon number from res.trs, 0 to 667 (for example, 32 for a gold star on a red disc, or 211 for Magic Shield)."
+     "nbr or ./file": "A vanilla icon number from res.trs, 0 to 667."
     },
     "context": "With numbers after it (CoE5SE)",
-    "doc": "In an affliction or blessing pool block: sets the icon (0-667 or 32x32 image). Defaults to Diseased or Blessed.",
+    "doc": "Sets an affliction or blessing pool icon by number (0 to 667) or image (32 x 32). Defaults to Diseased or Blessed, respectively.",
     "origin": "coe5se",
     "signature": "icon <nbr> | \"./<file>\""
    }
@@ -7203,7 +7272,7 @@
  },
  "incsquareench": {
   "declaredIn": "Ritual only",
-  "doc": "Places the enchantment if absent; extra levels only affect vanilla traps, not a named enchantment's monthly effects.",
+  "doc": "Places the enchantment if missing or adds a level if present. Extra levels only affect vanilla traps.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#incsquareench",
   "group": "CoE5SE",
   "kinds": [
@@ -7687,7 +7756,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "In an affliction block with growtime: deals this damage when the affliction ends. 9999 or more ignores all abilities, including immortality.",
+    "doc": "Damages the afflicted unit when growtime ends. 999 kills most units. 9999 or more removes even immortals permanently.",
     "origin": "coe5se",
     "signature": "killunit <dmg>"
    }
@@ -8903,11 +8972,11 @@
    },
    {
     "args": {
-     "player": "Same player numbers as newunits, plus -1 for everyone.",
-     "text": "Message text in double quotes."
+     "player": "As for newunits, or -1 for everyone.",
+     "text": "The message in double quotes."
     },
     "context": "With numbers after it (CoE5SE)",
-    "doc": "In an affliction block with growtime: sends a message titled with the affliction's name (-1 everyone, -2 giver, -3 square owner, -4 unit owner).",
+    "doc": "When growtime ends, sends a message titled with the affliction's name. Use -4 for the victim's player or -1 for everyone.",
     "origin": "coe5se",
     "signature": "message <player> \"<text>\""
    }
@@ -9463,7 +9532,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "In an affliction block: changes the unit's Morale while held (-1000 to 1000).",
+    "doc": "Changes the afflicted unit's Morale by -1000 to 1000.",
     "origin": "coe5se",
     "signature": "morale"
    }
@@ -9633,7 +9702,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "In an affliction block: changes the unit's Magic Resistance while held (-1000 to 1000).",
+    "doc": "Changes the afflicted unit's Magic Resistance by -1000 to 1000.",
     "origin": "coe5se",
     "signature": "mr"
    }
@@ -9936,10 +10005,10 @@
  },
  "newaffliction": {
   "args": {
-   "Marsh Fever": "In double quotes, as shown on the unit stats screen."
+   "Marsh Fever": "In double quotes."
   },
   "declaredIn": "Anywhere",
-  "doc": "Creates a custom affliction; a later one with the same name replaces it. Add stats, timed outcomes, or a Lua hook.",
+  "doc": "Creates a custom affliction. Reusing a name replaces the entire affliction, even across mods. Use selectaffliction to edit it.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/afflictions/#newaffliction",
   "group": "CoE5SE",
   "kinds": [
@@ -10552,7 +10621,7 @@
  },
  "noenchherereq": {
   "declaredIn": "Ritual only",
-  "doc": "Requires the player not to hold this named enchantment (or vanilla number) on the square to cast.",
+  "doc": "Prevents casting where the caster has this enchantment. Takes a name or vanilla number. Each line adds another restriction.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#noenchherereq",
   "group": "CoE5SE",
   "kinds": [
@@ -11384,6 +11453,17 @@
   "origin": "coe5se",
   "signature": "or"
  },
+ "ornearby": {
+  "declaredIn": "Ritual only",
+  "doc": "Adds one or more terrains to the last nearby or nonearby check at the same range. With nonearby, all must be out of range.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#ornearby",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "ornearby"
+ },
  "ornext": {
   "docs": [
    {
@@ -11468,6 +11548,17 @@
   ],
   "origin": "vanilla",
   "signature": "ornext5 <percent>"
+ },
+ "orterr": {
+  "declaredIn": "Ritual only",
+  "doc": "Adds alternatives to the last terr or andterr above it. Separate terrain numbers with spaces or repeat orterr.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#orterr",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "orterr"
  },
  "otherplanar": {
   "docs": [
@@ -12409,7 +12500,7 @@
  },
  "purgeguilds": {
   "declaredIn": "Ritual only",
-  "doc": "Removes every vanilla guild from the square. purgeguilds 0 turns it off.",
+  "doc": "Removes all players' vanilla guilds from the square. Named enchantments remain, including those created with guildsquareench. 0 disables this effect.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#purgeguilds",
   "group": "CoE5SE",
   "kinds": [
@@ -12943,7 +13034,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "In an affliction block: shifts preferred battle rank while held (-1000 to 1000), within back, middle, and front.",
+    "doc": "Shifts the afflicted unit's preferred battle rank by -1000 to 1000, limited to back, middle and front.",
     "origin": "coe5se",
     "signature": "rank"
    }
@@ -13265,6 +13356,17 @@
   ],
   "origin": "coe5se",
   "signature": "recname"
+ },
+ "recnobase": {
+  "declaredIn": "Class, Terrain",
+  "doc": "Drops the base offer's units so only recxunits and recxcom are recruited for the same price. Applies per variant or offer; 0 restores.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/recruitment/#recnobase",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "recnobase"
  },
  "recterr": {
   "docs": [
@@ -13663,7 +13765,7 @@
  },
  "remsquareench": {
   "declaredIn": "Ritual only",
-  "doc": "Removes the player's named enchantment (or vanilla number) from the square.",
+  "doc": "Removes the specified enchantment from the target square only if it belongs to the caster. Takes a name or vanilla number.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#remsquareench",
   "group": "CoE5SE",
   "kinds": [
@@ -13781,6 +13883,17 @@
   ],
   "origin": "coe5se",
   "signature": "restart"
+ },
+ "resurrect": {
+  "declaredIn": "Ritual only",
+  "doc": "In a summoning or farsummon ritual: revives a dead unique monster with its experience, afflictions, spells, name and rituals (without items). 0 removes.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#resurrect",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "resurrect"
  },
  "reveal": {
   "docs": [
@@ -14281,10 +14394,10 @@
  },
  "selectaffliction": {
   "args": {
-   "Marsh Fever": "Declared affliction name in double quotes."
+   "Marsh Fever": "The affliction's name in double quotes."
   },
   "declaredIn": "Anywhere",
-  "doc": "Opens an existing mod affliction for editing. Single values override; timed actions append.",
+  "doc": "Edits an existing custom affliction. Changes only the values you specify. New killunit, newunits and message lines run after existing ones.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/afflictions/#selectaffliction",
   "group": "CoE5SE",
   "kinds": [
@@ -15776,7 +15889,7 @@
   "signature": "+squareactivated"
  },
  "squareench": {
-  "doc": "Places this named square enchantment (1-63 chars) or vanilla enchantment number; ends if the square changes hands. 0 clears.",
+  "doc": "Places an enchantment by name or vanilla number on the ritual's target square. It ends when another team takes the square.",
   "docs": [
    {
     "context": "Rituals",
@@ -15874,6 +15987,17 @@
   ],
   "origin": "vanilla",
   "signature": "start"
+ },
+ "startaff": {
+  "declaredIn": "Monster only",
+  "doc": "On a monster: gives every unit created this custom or vanilla affliction by name (0 to 100%, default 100%). Multiple lines stack.",
+  "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/afflictions/#startaff",
+  "group": "CoE5SE",
+  "kinds": [
+   "coe5se"
+  ],
+  "origin": "coe5se",
+  "signature": "startaff"
  },
  "startinsanity": {
   "docs": [
@@ -16059,7 +16183,7 @@
    },
    {
     "context": "With CoE5SE",
-    "doc": "In an affliction block: changes the unit's Strength and damage bonus while held (-1000 to 1000).",
+    "doc": "Changes the afflicted unit's Strength and damage bonus by -1000 to 1000.",
     "origin": "coe5se",
     "signature": "str"
    }

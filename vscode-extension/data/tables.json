@@ -1753,6 +1753,217 @@
    ],
    "title": "Item groups"
   },
+  "ritual-effects.md#vanilla-enchantments": {
+   "flags": false,
+   "origin": "coe5se",
+   "rows": [
+    [
+     "1",
+     "Incite Revelry"
+    ],
+    [
+     "2",
+     "Shepherds of the Wood"
+    ],
+    [
+     "3",
+     "Lord of the Wild"
+    ],
+    [
+     "4",
+     "Second Sun"
+    ],
+    [
+     "5",
+     "Create Iron Gate"
+    ],
+    [
+     "6",
+     "Enchanted Gate, Enchant Gate"
+    ],
+    [
+     "7",
+     "Mountain Lair"
+    ],
+    [
+     "8",
+     "Vafur Flames"
+    ],
+    [
+     "9",
+     "Mirror Wall"
+    ],
+    [
+     "10",
+     "Wall of Torment"
+    ],
+    [
+     "11",
+     "Murderous Mist"
+    ],
+    [
+     "12",
+     "Miasma"
+    ],
+    [
+     "13",
+     "Eternal Pyre"
+    ],
+    [
+     "14",
+     "Perpetual Storm"
+    ],
+    [
+     "15",
+     "Bramble Fort"
+    ],
+    [
+     "16",
+     "Pyramid Walls"
+    ],
+    [
+     "17",
+     "Ramparts of Earth"
+    ],
+    [
+     "18",
+     "Circle of Flames"
+    ],
+    [
+     "19",
+     "Kobold Hatchery"
+    ],
+    [
+     "20",
+     "Kobold Stronghold"
+    ],
+    [
+     "21",
+     "Curtain of Storms"
+    ],
+    [
+     "22",
+     "Rainbow Curtain"
+    ],
+    [
+     "23",
+     "Flame Rune Trap"
+    ],
+    [
+     "24",
+     "Frost Rune Trap"
+    ],
+    [
+     "25",
+     "Poison Gas Trap"
+    ],
+    [
+     "26",
+     "Lightning Rune Trap"
+    ],
+    [
+     "27",
+     "Decay Rune Trap"
+    ],
+    [
+     "28",
+     "Wall of Unlife"
+    ],
+    [
+     "29",
+     "Veil Village, Veil of Dreams, Veil Mine, Fata Morgana"
+    ],
+    [
+     "30",
+     "Shroud of Darkness"
+    ],
+    [
+     "31",
+     "Traders Guild"
+    ],
+    [
+     "32",
+     "Merchants Guild"
+    ],
+    [
+     "33",
+     "Thieves Guild"
+    ],
+    [
+     "34",
+     "Assassins Guild"
+    ],
+    [
+     "35",
+     "Shipwrights Guild"
+    ],
+    [
+     "36",
+     "Cartographers Guild"
+    ],
+    [
+     "37",
+     "Miners Guild"
+    ],
+    [
+     "38",
+     "Masons Guild"
+    ],
+    [
+     "39",
+     "Sages Guild"
+    ],
+    [
+     "40",
+     "Mages Guild"
+    ],
+    [
+     "41",
+     "Mercenaries Guild"
+    ],
+    [
+     "42",
+     "Adventurers Guild"
+    ],
+    [
+     "43",
+     "Apothecaries Guild"
+    ],
+    [
+     "44",
+     "Alchemists Guild"
+    ],
+    [
+     "45",
+     "Bankers Guild"
+    ],
+    [
+     "46",
+     "Shadow Stalkers Guild"
+    ],
+    [
+     "47",
+     "Void Pilots Guild"
+    ],
+    [
+     "48",
+     "Engineers Guild"
+    ],
+    [
+     "49",
+     "Arcane Guild"
+    ],
+    [
+     "50",
+     "Beastmasters Guild"
+    ],
+    [
+     "51",
+     "Alchemist Magus Guild"
+    ]
+   ],
+   "title": "Vanilla enchantments"
+  },
   "weapons.md#damage-types-dmgtype": {
    "flags": false,
    "origin": "vanilla",
