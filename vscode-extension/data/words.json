@@ -12693,7 +12693,7 @@
  },
  "randitemloc": {
   "declaredIn": "Ritual only",
-  "doc": "Sets loc to a random square where a matching magic item is, on the ground or carried by a commander of an enemy player.",
+  "doc": "Sets loc to a random square holding a matching magic item. Optional player matches any unit of that player (-1 any or ground).",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#randitemloc",
   "group": "CoE5SE",
   "kinds": [
@@ -12739,7 +12739,7 @@
  },
  "randnewitemloc": {
   "declaredIn": "Ritual only",
-  "doc": "Like randitemloc, but tries to find a square the caster's player cannot see first.",
+  "doc": "Like randitemloc (including optional player), but tries to find a square the caster's player cannot see first.",
   "docsUrl": "https://musical-pianist.github.io/coe5se-docs/commands/ritual-effects/#randnewitemloc",
   "group": "CoE5SE",
   "kinds": [
@@ -12793,6 +12793,7 @@
   "signature": "randomitem <percent>"
  },
  "randomloc": {
+  "doc": "Extends randomloc 3 with an optional player or faction name to pick a matching commander (preferring unseen, never the caster).",
   "docs": [
    {
     "context": "Rituals",
@@ -12800,6 +12801,15 @@
     "origin": "vanilla",
     "signature": "randomloc <1-5>",
     "url": "https://www.illwinter.com/coe5/coe5modding.pdf#page=33"
+   },
+   {
+    "args": {
+     "player": "As for randitemloc."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "Extends vanilla randomloc 3 to target a random commander of player on the active plane, never the caster.",
+    "origin": "coe5se",
+    "signature": "randomloc 3 <player>"
    }
   ],
   "group": "Ritual effects, restrictions, targeting, AI hints",
