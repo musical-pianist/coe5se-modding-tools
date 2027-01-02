@@ -279,6 +279,7 @@
  "newunits|CoE5SE": "Spawns units from this string or following addstring lines at random (events and growtime afflictions); takes faction names in events.",
  "addstring|CoE5SE": "Adds another random summoning option to the preceding newunits.",
  "alterterrain|CoE5SE": "Changes the square to one random terrain number from the line. Repeat a number to weight it higher.",
+ "teleportloc|CoE5SE": "In events, moves units to plane and terrain (optional for 1, 3): 1 target, 2 player's, 3 target and army, 4 everyone, 5 enemies.",
  "newsetting": "Creates a setting on your mod's Mod Settings page.",
  "onoff": "Makes the setting an on/off checkmark.",
  "choice": "Makes the setting a list of options; the player picks one.",

@@ -135,8 +135,8 @@
  "addbless": {
   "args": {
    "amount": "Amount added per gain (1 or more).",
-   "cap": "Maximum total this entry can raise the effect to (1 or more).",
-   "chance": "Relative weight (1 to 1000) against other entries in the same pool.",
+   "cap": "Maximum blessing total this entry can reach (1 or more); another entry with a higher cap can still raise it further.",
+   "chance": "Relative weight (1 to 1000) against other entries in this pool.",
    "effect": "Exact name or quoted label from the bless effects table."
   },
   "declaredIn": "Blessing pool only",
@@ -1777,7 +1777,7 @@
  },
  "bringerofplenty": {
   "args": {
-   "terrain nbr": "A terrain number or negative terrain group from the Negative Terrain Numbers table in {{ manual: Monster Modding Numbers }} (same as growterr)."
+   "terrain nbr": "Terrain number or negative group from Negative Terrain Numbers in {{ manual: Monster Modding Numbers }} (like growterr; -13 is farms and Hoburg Villages)."
   },
   "declaredIn": "Monster, Magic item",
   "doc": "Applies a one-time Blessing of Plenty (+1 permanent gold) to a matching gold-producing square at turn start. 0 removes.",
@@ -4866,10 +4866,10 @@
  },
  "factionspawn": {
   "args": {
-   "chance": "Percent chance to spawn, 1 to 100.",
-   "group": "Units to spawn, as a sitepop group string.",
-   "min": "Minimum fuel units required at the site, 0 to 10000.",
-   "use": "Fuel units consumed when the spawn triggers, 0 to min."
+   "chance": "Spawn chance percent, 1 to 100.",
+   "group": "sitepop group string.",
+   "min": "Minimum fuel units at the site, 0 to 10000.",
+   "use": "Fuel units consumed on spawn, 0 to min."
   },
   "declaredIn": "Faction only",
   "doc": "Adds a spawn the faction tries each turn at its sites; each site sends only the first spawn that passes, so declare the biggest first.",
@@ -4916,10 +4916,10 @@
  },
  "factionunits": {
   "args": {
-   "chance": "Percent chance (1 to 100) per free square.",
-   "count": "Units per square, 1 to 1000 (doubled when Wilder is enabled).",
-   "monster": "The monster to place, by string.",
-   "terrain": "A terrain number or group (-1 or omitted for any terrain)."
+   "chance": "Percent chance (1 to 100) per free square (passable, empty, unowned or Independents, and unclaimed by earlier factions or lines).",
+   "count": "Units per square, 1 to 1000 (doubled with Wilder enabled).",
+   "monster": "Monster by string.",
+   "terrain": "Terrain number or group (-1 or omitted for any)."
   },
   "declaredIn": "Faction only",
   "doc": "At world generation, the faction places owned units on free squares and owns each square.",
@@ -6829,10 +6829,10 @@
    {
     "args": {
      "0": "Optional.",
-     "blessingpoolname": "Declared custom pool or \"Blessed\", in double quotes (case-insensitive)."
+     "blessingpoolname": "Declared custom pool or \"Blessed\" (equivalent to plain holy), in double quotes (case-insensitive)."
     },
     "context": "With numbers after it (CoE5SE)",
-    "doc": "Assigns a custom blessing pool to the active monster or magic item (after newmonster, selectmonster, newitem, or selectitem).",
+    "doc": "Assigns a custom blessing pool to the active monster or magic item.",
     "origin": "coe5se",
     "signature": "holy \"<blessingpoolname>\" [0]"
    }
@@ -6896,7 +6896,7 @@
    },
    {
     "args": {
-     "plane": "A vanilla or modded plane by string, in double quotes."
+     "plane": "Vanilla or modded plane by string, in double quotes."
     },
     "context": "With numbers after it (CoE5SE)",
     "doc": "Reforms the slain monster or item holder on the quoted vanilla or modded plane as an independent; battle deaths leave the item behind.",
@@ -7591,8 +7591,8 @@
  },
  "itemslots": {
   "args": {
-   "count": "Number of slots of that type.",
-   "item type": "An item type by string or number."
+   "count": "Slots of that type; all itemslots lines combined must stay within the slot limit.",
+   "item type": "An item type by string or number (case-sensitive)."
   },
   "declaredIn": "Monster only",
   "doc": "Gives the monster this many slots of an item type. Its first itemslots line replaces vanilla's slots, so list each type it needs.",
@@ -10059,7 +10059,7 @@
  },
  "newcorpsetype": {
   "args": {
-   "Uruk-hai": "Corpse type or group name in double quotes, case-insensitive."
+   "Uruk-hai": "Corpse type or group name in double quotes (case-insensitive)."
   },
   "declaredIn": "Anywhere",
   "doc": "Declares a custom corpse type (vanilla base or bypassvanillacorpse) or opens a group for addcorpsetype lines. Later declarations replace.",
@@ -10362,7 +10362,7 @@
  },
  "newspritepack": {
   "args": {
-   "name": "The pack's name, in double quotes."
+   "name": "Pack name in double quotes."
   },
   "declaredIn": "Anywhere",
   "doc": "Starts a sprite pack from the following spr lines (one file or folder ending in / per line). Optional end.",
@@ -10659,7 +10659,7 @@
    },
    {
     "args": {
-     "part": "Parts of the string above, by number, counted from 1 at each  & ."
+     "part": "Space-separated part numbers counted from 1 at each  &  (such as noexplode 1 3), or omit to cap every part."
     },
     "doc": "Under an addstring: only those parts' dice, counted from 1 at each &.",
     "origin": "coe5se",
@@ -13529,7 +13529,7 @@
  },
  "reformplane": {
   "args": {
-   "plane": "Plane name in double quotes (vanilla or modded), or a vanilla plane number from 0 to 9 (Plane Numbers in {{ manual: Monster Modding Numbers }})."
+   "plane": "Vanilla or modded plane by string, or vanilla plane number 0 to 9 (Plane Numbers in {{ manual: Monster Modding Numbers }})."
   },
   "declaredIn": "Monster, Magic item",
   "doc": "Like homeplane, but the slain unit returns under its owner's control. Writing 0 picks Elysium.",
@@ -15657,8 +15657,8 @@
    },
    {
     "args": {
-     "level": "1 to 9 (values above 9 clamp to 9).",
-     "path or nbr": "Path name in double quotes, or number 1 to 469."
+     "level": "1 to 9 (higher values clamp to 9).",
+     "path or nbr": "Path by string, or number 1 to 469."
     },
     "context": "With numbers after it (CoE5SE)",
     "doc": "On a monster, takes a path name in quotes. In a ritual, event, or item, permanently teaches a unit that magic path.",
@@ -16570,6 +16570,17 @@
     "origin": "vanilla",
     "signature": "teleportloc <1-3>",
     "url": "https://www.illwinter.com/coe5/coe5modding.pdf#page=33"
+   },
+   {
+    "args": {
+     "mode": "1 to 5 (1 and 3 match ritual teleportloc; 2 differs since events have no caster).",
+     "plane": "Plane number ({{ manual: Monster Modding Numbers }}), -1 (all planes), -2 (Elysium-near), or a vanilla or modded plane by string (like \"Agartha\").",
+     "terrain nbr": "Terrain number, negative group (as in randloc), or -1 for any terrain they can stand on."
+    },
+    "context": "With numbers after it (CoE5SE)",
+    "doc": "In events, moves units to plane and terrain (optional for 1, 3): 1 target, 2 player's, 3 target and army, 4 everyone, 5 enemies.",
+    "origin": "coe5se",
+    "signature": "teleportloc <mode> [<plane>] [<terrain nbr>]"
    }
   ],
   "group": "Ritual effects, restrictions, targeting, AI hints",
@@ -16822,7 +16833,7 @@
  },
  "terrainground": {
   "args": {
-   "terrain": "Vanilla terrain by number or name in double quotes."
+   "terrain": "Vanilla terrain by number or string."
   },
   "doc": "Applies a vanilla terrain's ground (follow with spr for a custom texture). Persists beneath later buildings or forests.",
   "group": "CoE5SE",
@@ -16855,12 +16866,12 @@
  },
  "terrainscatter": {
   "args": {
-   "count": "Pieces on each square, 1 to 100, at full graphics detail.",
-   "pack": "A sprite pack of your mod, by name in double quotes.",
-   "shade": "0 to 100: how much darker a piece may be drawn than its picture.",
-   "size": "The pieces' height, 1 to 200 percent of a square.",
-   "sway": "How far the pieces sway, 0 (still) to 500 percent of Forest's trees.",
-   "version": "snow (snow ground: below temperature 1, so most Forest on Elysium in Winter), cold (a cold square) or snowcold (snow ground on a cold square)."
+   "count": "Pieces per square at full detail (1 to 100, or 0 on a version line to draw none).",
+   "pack": "Sprite pack name in double quotes.",
+   "shade": "Maximum darkening, 0 (full brightness) to 100 percent.",
+   "size": "Piece height, 1 to 200 percent of a square.",
+   "sway": "Wind sway, 0 (still) to 500 percent of Forest's trees.",
+   "version": "Optional snow (below temperature 1), cold (cold square), or snowcold (both), overriding the nearest plain line above it."
   },
   "declaredIn": "Terrain only",
   "doc": "Scatters the pack's pictures over each square of the selected terrain, as the game scatters Forest's trees; cold, snow or snowcold makes a version.",
